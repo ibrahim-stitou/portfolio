@@ -1,0 +1,88 @@
+export type Locale = "fr" | "en";
+
+export interface Link {
+  label: string;
+  href: string;
+}
+
+export interface Shot {
+  src: string;
+  alt: string;
+  /** Tall images (diagrams, long pages) are cropped from the top in thumbnails. */
+  tall?: boolean;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  kicker: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  repos: Link[];
+  shots: Shot[];
+}
+
+export interface SkillGroup {
+  id: "backend" | "frontend" | "data" | "ai" | "devops" | "security" | "tools";
+  title: string;
+  items: string[];
+}
+
+export interface Dictionary {
+  locale: Locale;
+  meta: { title: string; description: string; ogAlt: string };
+  nav: { about: string; skills: string; experience: string; projects: string; education: string; contact: string };
+  ui: {
+    skipToContent: string;
+    switchLang: string;
+    toggleTheme: string;
+    openMenu: string;
+    closeMenu: string;
+    viewCode: string;
+    screenshots: string;
+    close: string;
+    previous: string;
+    next: string;
+    copyEmail: string;
+    copied: string;
+    backToTop: string;
+    builtWith: string;
+  };
+  hero: {
+    greeting: string;
+    roles: string[];
+    pitch: string;
+    location: string;
+    availability: string;
+    cv: string;
+    cvHref: string;
+    cvAlt: string;
+    cvAltHref: string;
+    contact: string;
+  };
+  about: { title: string; photoAlt: string; paragraphs: string[]; facts: { value: string; label: string }[] };
+  skills: { title: string; intro: string; groups: SkillGroup[] };
+  experience: {
+    title: string;
+    items: {
+      role: string;
+      company: string;
+      place: string;
+      period: string;
+      note: string;
+      bullets: string[];
+      tags: string[];
+    }[];
+  };
+  projects: { title: string; intro: string; items: Project[] };
+  education: {
+    title: string;
+    degrees: { title: string; school: string; period: string; detail?: string }[];
+    certTitle: string;
+    certs: { title: string; issuer: string; date: string }[];
+    langTitle: string;
+    languages: { name: string; level: string }[];
+  };
+  contact: { title: string; lead: string; availability: string; closing: string };
+}
