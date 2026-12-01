@@ -6,7 +6,7 @@ export const site = {
   phone: "+212 690 730 913",
   phoneHref: "tel:+212690730913",
   github: "https://github.com/ibrahim-stitou",
-  linkedin: "https://www.linkedin.com/in/ibrahim-stitou",
+  linkedin: "https://www.linkedin.com/in/ibrahimstitou/",
 } as const;
 
 const gh = (repo: string) => `${site.github}/${repo}`;

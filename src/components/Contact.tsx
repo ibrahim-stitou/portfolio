@@ -10,7 +10,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
   const { contact, ui } = dict;
   const channels = [
     { icon: Phone, label: site.phone, href: site.phoneHref },
-    { icon: LinkedInIcon, label: "linkedin.com/in/ibrahim-stitou", href: site.linkedin, external: true },
+    { icon: LinkedInIcon, label: "linkedin.com/in/ibrahimstitou", href: site.linkedin, external: true },
     { icon: GitHubIcon, label: "github.com/ibrahim-stitou", href: site.github, external: true },
   ];
 
