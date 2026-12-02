@@ -139,7 +139,7 @@ function ThemeToggle({ label }: { label: string }) {
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
       aria-label={label}
       title={label}
       className="grid size-9 place-items-center rounded-lg text-subtle transition-colors hover:text-fg"

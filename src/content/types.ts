@@ -29,6 +29,21 @@ export interface SkillGroup {
   items: string[];
 }
 
+export type ArchNodeId =
+  | "users"
+  | "caddy"
+  | "frontend"
+  | "backend"
+  | "keycloak"
+  | "ai"
+  | "postgres"
+  | "groq"
+  | "osrm"
+  | "route53"
+  | "s3"
+  | "ssm"
+  | "github";
+
 export interface Dictionary {
   locale: Locale;
   meta: { title: string; description: string; ogAlt: string };
@@ -55,6 +70,9 @@ export interface Dictionary {
     paletteNav: string;
     paletteActions: string;
     paletteLinks: string;
+    blueprint: string;
+    blueprintHint: string;
+    lastPush: string;
   };
   hero: {
     greeting: string;
@@ -75,6 +93,26 @@ export interface Dictionary {
     intro: string;
     caption: string;
     steps: { name: string; desc: string; tools: string[] }[];
+  };
+  architecture: {
+    title: string;
+    intro: string;
+    hint: string;
+    flow: string;
+    control: string;
+    aws: string;
+    ec2: string;
+    nodes: Record<ArchNodeId, { label?: string; desc: string }>;
+  };
+  journey: {
+    main: string;
+    work: string;
+    head: string;
+    headTitle: string;
+    headDesc: string;
+    cta: string;
+    fork: string;
+    merge: string;
   };
   experience: {
     title: string;

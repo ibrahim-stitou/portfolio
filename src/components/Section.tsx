@@ -13,7 +13,7 @@ export function Section({ id, title, intro, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="rule px-6 py-16 sm:px-12 sm:py-20">
       <Reveal>
-        <h2 id={`${id}-title`} className="font-display text-4xl sm:text-[2.6rem]">
+        <h2 id={`${id}-title`} data-code={`DWG · ${id.toUpperCase()}`} className="font-display text-4xl sm:text-[2.6rem]">
           {title}
         </h2>
         {intro && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{intro}</p>}

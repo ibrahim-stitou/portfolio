@@ -9,6 +9,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { Dictionary, SkillGroup } from "@/content/types";
+import { Journey } from "./Journey";
 import { Reveal } from "./Reveal";
 import { Badge, card, Eyebrow, Section } from "./Section";
 
@@ -128,31 +129,15 @@ export function Experience({ dict }: { dict: Dictionary }) {
   );
 }
 
-const endYear = (period: string) => period.split(/[–-]/).pop()?.trim() ?? period;
-
 export function Education({ dict }: { dict: Dictionary }) {
   const { education } = dict;
   return (
     <Section id="education" title={education.title}>
       <Reveal>
-        <ol className="divide-y divide-border border-y border-border">
-          {education.degrees.map((d) => (
-            <li key={d.title} className="grid grid-cols-[5.5rem_1fr] gap-x-6 gap-y-1 py-5 sm:grid-cols-[7rem_1fr_auto]">
-              <div>
-                <span className="font-display block text-3xl">{endYear(d.period)}</span>
-                <span className="mt-1 block text-[10px] uppercase tracking-[0.14em] text-subtle">{d.school}</span>
-              </div>
-              <div>
-                <h3 className="text-[15px] font-medium leading-snug">{d.title}</h3>
-                {d.detail && <p className="mt-1 text-sm text-muted">{d.detail}</p>}
-              </div>
-              <p className="col-start-2 text-xs text-subtle sm:col-start-auto sm:pt-1">{d.period}</p>
-            </li>
-          ))}
-        </ol>
+        <Journey dict={dict} />
       </Reveal>
 
-      <div className="mt-12 grid gap-10 sm:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid gap-10 sm:grid-cols-[1.5fr_1fr]">
         <Reveal delay={0.05}>
           <Eyebrow>{education.certTitle}</Eyebrow>
           <ul className="mt-3 divide-y divide-border">

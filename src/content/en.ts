@@ -14,7 +14,7 @@ export const en: Dictionary = {
     skills: "Stack",
     experience: "Experience",
     projects: "Projects",
-    education: "Education",
+    education: "Journey",
     contact: "Contact",
   },
   ui: {
@@ -39,6 +39,9 @@ export const en: Dictionary = {
     paletteNav: "Navigate",
     paletteActions: "Actions",
     paletteLinks: "Links",
+    blueprint: "Blueprint mode",
+    blueprintHint: "Tip: press B to see the site as a blueprint.",
+    lastPush: "Last push",
   },
   hero: {
     greeting: "Hi, I'm",
@@ -146,6 +149,40 @@ export const en: Dictionary = {
       { name: "Deploy", desc: "Infrastructure as code, OIDC federation", tools: ["Terraform", "Ansible", "AWS"] },
       { name: "Observe", desc: "Continuous detection and audit", tools: ["CrowdSec", "GuardDuty", "CloudTrail"] },
     ],
+  },
+  architecture: {
+    title: "Inside LogiFlow",
+    intro: "The architecture actually deployed, as described in the infrastructure repository. Hover a component to see what it talks to.",
+    hint: "Hover or select a component.",
+    flow: "Requests",
+    control: "Control and operations",
+    aws: "AWS · eu-west-3 (Paris)",
+    ec2: "EC2 t3.large · Docker Compose",
+    nodes: {
+      users: { label: "Users", desc: "Browser: DNS resolved by Route 53, then HTTPS only. Only ports 80 and 443 are open." },
+      caddy: { desc: "Reverse proxy, automatic TLS (Let's Encrypt), HTTP/2 and HTTP/3, security headers. The only exposed service." },
+      frontend: { desc: "Angular served by non-root nginx, on the same origin as the API: no CORS to handle." },
+      backend: { desc: "Spring Boot API in hexagonal architecture, JWT required in production, SSE streaming for the copilot." },
+      keycloak: { desc: "OIDC with PKCE. The backend reads its signing keys over the internal Docker network, never through the Internet." },
+      ai: { label: "AI service", desc: "Python AI agents (Flask, gunicorn): streaming RAG copilot, trip planning, routing." },
+      postgres: { desc: "PostgreSQL 18 with PostGIS and pgvector, three databases, daily backup to S3." },
+      groq: { label: "Groq LLM", desc: "Fast LLM inference for the copilot and the agents." },
+      osrm: { desc: "Road routing for trip planning." },
+      route53: { desc: "The domain's DNS zone, managed in Terraform and protected against deletion." },
+      s3: { desc: "Daily backups (14 days) and versioned, encrypted, locked Terraform state." },
+      ssm: { desc: "No SSH port: Session Manager for access, Run Command to deploy, Parameter Store for secrets." },
+      github: { label: "GitHub Actions", desc: "CI/CD without static keys: OIDC federation to AWS, then deployment via SSM Run Command." },
+    },
+  },
+  journey: {
+    main: "education",
+    work: "tarmiz",
+    head: "internship/your-company",
+    headTitle: "Final-year internship · 4 to 6 months",
+    headDesc: "From February 2027 · France or Europe",
+    cta: "Open this branch",
+    fork: "Joined",
+    merge: "Mission complete · 21 months in industry",
   },
   experience: {
     title: "Experience",
@@ -257,7 +294,7 @@ export const en: Dictionary = {
     ],
   },
   education: {
-    title: "Education & certifications",
+    title: "Journey & certifications",
     degrees: [
       {
         title: "State Engineer Degree in Computer Science",

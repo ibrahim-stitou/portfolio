@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Copy, CornerDownLeft, Download, Hash, Languages, Search, SunMoon } from "lucide-react";
+import { ArrowUpRight, Copy, CornerDownLeft, DraftingCompass, Download, Hash, Languages, Search, SunMoon } from "lucide-react";
 import { type ComponentType, type SVGProps, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
-import { OPEN_PALETTE, toggleTheme } from "@/lib/theme";
+import { OPEN_PALETTE, toggleBlueprint, toggleTheme } from "@/lib/theme";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -16,7 +16,7 @@ interface Command {
   run: () => void;
 }
 
-const SECTIONS = ["about", "skills", "experience", "projects", "education", "contact"] as const;
+const SECTIONS = ["about", "skills", "pipeline", "experience", "projects", "architecture", "education", "contact"] as const;
 
 /** Accent- and case-insensitive match, so "experience" finds "Expérience". */
 const fold = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -29,8 +29,18 @@ function download(href: string) {
 }
 
 /** Ctrl/⌘ + K palette: jump to a section, download the CV, copy the e-mail, switch theme or language. */
-export function CommandPalette({ dict }: { dict: Pick<Dictionary, "locale" | "nav" | "ui" | "hero"> }) {
+export function CommandPalette({
+  dict,
+}: {
+  dict: Pick<Dictionary, "locale" | "nav" | "ui" | "hero" | "pipeline" | "architecture">;
+}) {
   const { ui, nav, hero } = dict;
+  const pipelineTitle = dict.pipeline.title;
+  const architectureTitle = dict.architecture.title;
+  const sectionLabel = useMemo<Record<(typeof SECTIONS)[number], string>>(
+    () => ({ ...nav, pipeline: pipelineTitle, architecture: architectureTitle }),
+    [nav, pipelineTitle, architectureTitle],
+  );
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -42,7 +52,7 @@ export function CommandPalette({ dict }: { dict: Pick<Dictionary, "locale" | "na
       ...SECTIONS.map((id) => ({
         id: `go-${id}`,
         group: ui.paletteNav,
-        label: nav[id],
+        label: sectionLabel[id],
         icon: Hash,
         run: () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
       })),
@@ -55,7 +65,8 @@ export function CommandPalette({ dict }: { dict: Pick<Dictionary, "locale" | "na
         icon: Copy,
         run: () => void navigator.clipboard?.writeText(site.email).catch(() => {}),
       },
-      { id: "theme", group: ui.paletteActions, label: ui.toggleTheme, icon: SunMoon, run: toggleTheme },
+      { id: "theme", group: ui.paletteActions, label: ui.toggleTheme, icon: SunMoon, run: () => toggleTheme() },
+      { id: "blueprint", group: ui.paletteActions, label: `${ui.blueprint} (B)`, icon: DraftingCompass, run: toggleBlueprint },
       {
         id: "lang",
         group: ui.paletteActions,
@@ -66,7 +77,7 @@ export function CommandPalette({ dict }: { dict: Pick<Dictionary, "locale" | "na
       { id: "github", group: ui.paletteLinks, label: "GitHub", icon: GitHubIcon, run: () => window.open(site.github, "_blank", "noopener") },
       { id: "linkedin", group: ui.paletteLinks, label: "LinkedIn", icon: LinkedInIcon, run: () => window.open(site.linkedin, "_blank", "noopener") },
     ];
-  }, [dict.locale, ui, nav, hero]);
+  }, [dict.locale, ui, hero, sectionLabel]);
 
   const results = useMemo(() => {
     const q = fold(query.trim());

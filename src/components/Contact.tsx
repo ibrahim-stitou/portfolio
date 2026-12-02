@@ -62,6 +62,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
         <p className="mt-3 text-xs text-subtle">
           © {new Date().getFullYear()} {site.name} · {ui.builtWith}
         </p>
+        <p className="mt-2 hidden text-xs text-subtle md:block">{ui.blueprintHint}</p>
         <div aria-hidden="true" className="mt-10 overflow-hidden">
           <p className="giant font-display -mb-[0.2em] select-none whitespace-nowrap text-[clamp(3.2rem,14.5vw,8.4rem)] leading-none">
             Ibrahim <span className="italic">Stitou</span>

@@ -14,7 +14,7 @@ export const fr: Dictionary = {
     skills: "Stack",
     experience: "Expérience",
     projects: "Projets",
-    education: "Formation",
+    education: "Parcours",
     contact: "Contact",
   },
   ui: {
@@ -39,6 +39,9 @@ export const fr: Dictionary = {
     paletteNav: "Naviguer",
     paletteActions: "Actions",
     paletteLinks: "Liens",
+    blueprint: "Mode plan",
+    blueprintHint: "Astuce : appuyez sur B pour voir le plan du site.",
+    lastPush: "Dernier push",
   },
   hero: {
     greeting: "Bonjour, je suis",
@@ -146,6 +149,40 @@ export const fr: Dictionary = {
       { name: "Deploy", desc: "Infra as code, fédération OIDC", tools: ["Terraform", "Ansible", "AWS"] },
       { name: "Observe", desc: "Détection et audit en continu", tools: ["CrowdSec", "GuardDuty", "CloudTrail"] },
     ],
+  },
+  architecture: {
+    title: "Sous le capot de LogiFlow",
+    intro: "L'architecture réellement déployée, telle que décrite dans le dépôt d'infrastructure. Survolez un composant pour voir avec qui il communique.",
+    hint: "Survolez ou sélectionnez un composant.",
+    flow: "Requêtes",
+    control: "Contrôle et exploitation",
+    aws: "AWS · eu-west-3 (Paris)",
+    ec2: "EC2 t3.large · Docker Compose",
+    nodes: {
+      users: { label: "Utilisateurs", desc: "Navigateur : résolution DNS par Route 53, puis HTTPS uniquement. Seuls les ports 80 et 443 sont ouverts." },
+      caddy: { desc: "Reverse proxy, TLS automatique (Let's Encrypt), HTTP/2 et HTTP/3, en-têtes de sécurité. Seul service exposé." },
+      frontend: { desc: "Angular servi par nginx non-root, sur la même origine que l'API : aucun CORS à gérer." },
+      backend: { desc: "API Spring Boot en architecture hexagonale, JWT obligatoire en production, streaming SSE du copilote." },
+      keycloak: { desc: "OIDC avec PKCE. Le backend lit ses clés de signature par le réseau Docker interne, sans passer par Internet." },
+      ai: { label: "Service IA", desc: "Agents IA en Python (Flask, gunicorn) : copilote RAG en streaming, planification de voyages, itinéraires." },
+      postgres: { desc: "PostgreSQL 18 avec PostGIS et pgvector, trois bases, sauvegarde quotidienne vers S3." },
+      groq: { label: "LLM Groq", desc: "Inférence LLM rapide pour le copilote et les agents." },
+      osrm: { desc: "Calcul des itinéraires routiers pour la planification des voyages." },
+      route53: { desc: "Zone DNS du domaine, gérée en Terraform et protégée contre la suppression." },
+      s3: { desc: "Sauvegardes quotidiennes (14 jours) et état Terraform versionné, chiffré et verrouillé." },
+      ssm: { desc: "Aucun port SSH : Session Manager pour l'accès, Run Command pour déployer, Parameter Store pour les secrets." },
+      github: { label: "GitHub Actions", desc: "CI/CD sans clé statique : fédération OIDC vers AWS, puis déploiement par SSM Run Command." },
+    },
+  },
+  journey: {
+    main: "formation",
+    work: "tarmiz",
+    head: "pfe/votre-entreprise",
+    headTitle: "Stage de fin d'études · 4 à 6 mois",
+    headDesc: "À partir de février 2027 · France ou Europe",
+    cta: "Ouvrir cette branche",
+    fork: "Début de mission",
+    merge: "Fin de mission · 21 mois en entreprise",
   },
   experience: {
     title: "Expérience",
@@ -257,7 +294,7 @@ export const fr: Dictionary = {
     ],
   },
   education: {
-    title: "Formation & certifications",
+    title: "Parcours & certifications",
     degrees: [
       {
         title: "Diplôme d'Ingénieur d'État en Génie Informatique",

@@ -2,6 +2,7 @@ import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
 import { GitHubIcon, LinkedInIcon } from "./icons";
+import { GitPulse } from "./GitPulse";
 import { LocalTime } from "./LocalTime";
 
 const socialClass =
@@ -82,13 +83,16 @@ export function Hero({ dict }: { dict: Dictionary }) {
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </div>
-        <a
-          href={hero.cvAltHref}
-          download
-          className="mt-3 inline-block text-xs text-subtle underline decoration-border underline-offset-4 hover:text-fg"
-        >
-          {hero.cvAlt} (PDF)
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <a
+            href={hero.cvAltHref}
+            download
+            className="text-xs text-subtle underline decoration-border underline-offset-4 hover:text-fg"
+          >
+            {hero.cvAlt} (PDF)
+          </a>
+          <GitPulse locale={dict.locale} label={dict.ui.lastPush} />
+        </div>
       </div>
     </section>
   );

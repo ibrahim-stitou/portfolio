@@ -348,6 +348,222 @@ dialog input:focus-visible {
   outline: none;
 }
 
+/* ---------- Architecture blueprint (Architecture.tsx) ---------- */
+.arch-frame {
+  fill: none;
+  stroke: var(--rail);
+  stroke-dasharray: 5 5;
+}
+.arch-frame-inner {
+  stroke: var(--border);
+  stroke-dasharray: none;
+  fill: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.arch-caption {
+  font: 500 10px var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--subtle);
+}
+.arch-edge {
+  fill: none;
+  stroke-width: 1.4;
+  transition:
+    stroke 0.25s,
+    opacity 0.25s,
+    stroke-width 0.25s,
+    stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.arch-flow {
+  stroke: color-mix(in srgb, var(--accent) 40%, var(--border));
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.arch-ctrl {
+  stroke: var(--subtle);
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+.arch-edge.is-on {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 1;
+}
+.arch-edge.is-dim {
+  opacity: 0.15;
+}
+.js .reveal:not(.is-visible) .arch-draw {
+  stroke-dashoffset: 1;
+}
+.arch-packets circle {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 4px var(--accent));
+  transition: opacity 0.25s;
+}
+.arch-packets circle.is-dim {
+  opacity: 0.08;
+}
+.arch-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.3s;
+}
+.js .reveal:not(.is-visible) .arch-node {
+  opacity: 0;
+}
+.arch-box {
+  fill: var(--surface);
+  stroke: var(--border);
+  transition:
+    stroke 0.2s,
+    fill 0.2s;
+}
+.arch-node:hover .arch-box,
+.arch-node.is-active .arch-box {
+  stroke: var(--accent);
+  fill: var(--surface-2);
+}
+.arch-node:focus-visible .arch-box {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.arch-node.is-near .arch-box {
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+.arch-node.is-dim {
+  opacity: 0.3;
+}
+.arch-label {
+  font: 600 12.5px var(--font-sans);
+  fill: var(--fg);
+}
+.arch-sub {
+  font: 10.5px var(--font-sans);
+  fill: var(--subtle);
+}
+
+/* ---------- Journey graph (Journey.tsx) ---------- */
+.journey-node.is-head::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid #34d399;
+  animation: halo 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes halo {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ---------- Theme switch: circular reveal (lib/theme.ts) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Blueprint mode: press B ---------- */
+.bp-only {
+  display: none;
+}
+html.blueprint {
+  --bg: #0c2b5a;
+  --surface: rgb(12 43 90 / 0.6);
+  --surface-2: rgb(255 255 255 / 0.05);
+  --border: rgb(196 222 255 / 0.4);
+  --rail: rgb(196 222 255 / 0.5);
+  --fg: #eef5ff;
+  --muted: #bcd3f5;
+  --subtle: #8fb2e6;
+  --accent: #ffffff;
+  --accent-soft: rgb(255 255 255 / 0.12);
+  --on-accent: #0c2b5a;
+  --glow-a: transparent;
+  --glow-b: transparent;
+  --spot: rgb(255 255 255 / 0.06);
+  --dot: rgb(196 222 255 / 0.55);
+  color-scheme: dark;
+}
+html.blueprint body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgb(196 222 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(196 222 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(rgb(196 222 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(196 222 255 / 0.035) 1px, transparent 1px);
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+}
+html.blueprint img {
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: luminosity;
+  opacity: 0.8;
+}
+html.blueprint .spot,
+html.blueprint .arch-box,
+html.blueprint .journey-node {
+  border-style: dashed;
+}
+html.blueprint .arch-box {
+  stroke-dasharray: 4 3;
+}
+html.blueprint h2[data-code]::before {
+  content: attr(data-code);
+  display: block;
+  margin-bottom: 0.7rem;
+  font: 500 11px/1 var(--font-sans);
+  letter-spacing: 0.2em;
+  color: var(--subtle);
+}
+html.blueprint .bp-only {
+  display: block;
+}
+.bp-dim {
+  position: absolute;
+  top: 5.25rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rail);
+  pointer-events: none;
+}
+.bp-dim::before,
+.bp-dim::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 11px;
+  background: var(--rail);
+}
+.bp-dim::before {
+  left: 0;
+}
+.bp-dim::after {
+  right: 0;
+}
+.bp-dim > span {
+  position: absolute;
+  left: 50%;
+  top: -0.6rem;
+  translate: -50% 0;
+  padding: 0 0.6rem;
+  background: var(--bg);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
 /* Scroll reveal (see Reveal.tsx). Content stays visible without JavaScript. */
 .js .reveal {
   opacity: 0;
@@ -405,11 +621,13 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   .pipe-packet,
+  .arch-packets,
   .signal {
     display: none;
   }
   .pipe-node,
   .pipe-name,
+  .journey-node.is-head::after,
   .char {
     animation: none;
   }
