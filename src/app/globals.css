@@ -2,32 +2,41 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens: one accent colour (terminal green), light + dark themes. */
+/*
+ * Design tokens: near-monochrome zinc palette, one soft periwinkle accent,
+ * editorial serif headings (Instrument Serif) over a neutral sans (Inter).
+ */
 :root {
-  --bg: #f7f8fa;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --surface-2: #f1f4f7;
-  --border: #dde3ea;
-  --fg: #0f172a;
-  --muted: #4b5767;
-  --accent: #047857;
-  --accent-soft: rgb(4 120 87 / 0.09);
+  --surface-2: #f4f4f5;
+  --border: #e4e4e7;
+  --rail: rgb(24 24 27 / 0.16);
+  --fg: #18181b;
+  --muted: #52525b;
+  --subtle: #71717a;
+  --accent: #4f6bed;
+  --accent-soft: rgb(79 107 237 / 0.1);
   --on-accent: #ffffff;
-  --grid: rgb(15 23 42 / 0.05);
+  --glow-a: rgb(79 107 237 / 0.1);
+  --glow-b: rgb(16 185 129 / 0.07);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0a0d12;
-  --surface: #0f141b;
-  --surface-2: #141a23;
-  --border: #1f2833;
-  --fg: #e6edf3;
-  --muted: #9aa7b6;
-  --accent: #34d399;
-  --accent-soft: rgb(52 211 153 / 0.1);
-  --on-accent: #03140d;
-  --grid: rgb(148 163 184 / 0.06);
+  --bg: #0a0a0b;
+  --surface: #111114;
+  --surface-2: #18181c;
+  --border: #26262b;
+  --rail: rgb(255 255 255 / 0.11);
+  --fg: #f4f4f5;
+  --muted: #b4b4bb;
+  --subtle: #85858f;
+  --accent: #7c9cff;
+  --accent-soft: rgb(124 156 255 / 0.12);
+  --on-accent: #0a0a0b;
+  --glow-a: rgb(59 91 219 / 0.16);
+  --glow-b: rgb(16 185 129 / 0.08);
   color-scheme: dark;
 }
 
@@ -38,16 +47,17 @@
   --color-border: var(--border);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -57,6 +67,19 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Soft coloured glows fixed behind the page (blue top-left, green bottom-right). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(44rem 34rem at 0% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(42rem 32rem at 100% 100%, var(--glow-b), transparent 70%);
 }
 
 ::selection {
@@ -70,66 +93,105 @@ body {
   border-radius: 4px;
 }
 
-/* Subtle engineering-grid backdrop behind the hero. */
-.bg-grid {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+/* Editorial headings. */
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
-.caret {
-  display: inline-block;
-  width: 0.6ch;
-  height: 1.1em;
-  margin-inline-start: 2px;
-  vertical-align: -0.15em;
-  background: var(--accent);
-  animation: blink 1.05s steps(1) infinite;
+/*
+ * Blueprint frame: dashed vertical rails on both sides of the content column,
+ * and a dashed rule at the top of each section that spans the whole viewport,
+ * with a small dot where it crosses each rail.
+ */
+.rails {
+  position: relative;
+}
+.rails::before,
+.rails::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--rail);
+  pointer-events: none;
+}
+.rails::before {
+  left: 0;
+}
+.rails::after {
+  right: 0;
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+.rule {
+  position: relative;
+}
+.rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  border-top: 1px dashed var(--rail);
+  pointer-events: none;
+}
+.rule::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  height: 5px;
+  background:
+    radial-gradient(circle, var(--rail) 2.5px, transparent 3px) left / 5px 5px no-repeat,
+    radial-gradient(circle, var(--rail) 2.5px, transparent 3px) right / 5px 5px no-repeat;
+  pointer-events: none;
 }
 
 /* Scroll reveal (see Reveal.tsx). Content stays visible without JavaScript. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(14px);
+  filter: blur(4px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
 
 /* Hero entrance: pure CSS so the LCP text paints before hydration. */
 .hero-in {
-  animation: hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes hero-in {
   from {
     opacity: 0.01;
-    transform: translateY(14px);
+    transform: translateY(12px);
+    filter: blur(4px);
   }
 }
 
 dialog::backdrop {
-  background: rgb(3 6 10 / 0.82);
-  backdrop-filter: blur(3px);
+  background: rgb(3 3 5 / 0.85);
+  backdrop-filter: blur(4px);
 }
 
 @media (prefers-reduced-motion: reduce) {

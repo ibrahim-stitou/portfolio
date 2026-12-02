@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
@@ -11,14 +11,19 @@ import { About, Education, Experience, Skills } from "./sections";
 import "../app/globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 const paths = { fr: "/", en: "/en/" } as const;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0d12" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -61,7 +66,7 @@ const themeScript = `document.documentElement.classList.add("js");try{var t=loca
 
 export function RootShell({ dict, children }: { dict: Dictionary; children: ReactNode }) {
   return (
-    <html lang={dict.locale} className={`dark ${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={dict.locale} className={`dark ${inter.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -93,7 +98,7 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
         {dict.ui.skipToContent}
       </a>
       <Header dict={{ locale: dict.locale, nav: dict.nav, ui: dict.ui }} />
-      <main id="main">
+      <main id="main" className="rails mx-auto max-w-[56rem]">
         <Hero dict={dict} />
         <About dict={dict} />
         <Skills dict={dict} />
