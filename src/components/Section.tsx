@@ -44,4 +44,4 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 }
 
 /** Rounded card surface shared by experience, projects and stat blocks. */
-export const card = "rounded-[22px] border border-border bg-surface";
+export const card = "spot rounded-[22px] border border-border bg-surface";

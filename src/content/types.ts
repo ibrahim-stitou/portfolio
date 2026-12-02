@@ -48,6 +48,13 @@ export interface Dictionary {
     copied: string;
     backToTop: string;
     builtWith: string;
+    localTime: string;
+    paletteOpen: string;
+    palettePlaceholder: string;
+    paletteEmpty: string;
+    paletteNav: string;
+    paletteActions: string;
+    paletteLinks: string;
   };
   hero: {
     greeting: string;
@@ -63,6 +70,12 @@ export interface Dictionary {
   };
   about: { title: string; photoAlt: string; paragraphs: string[]; facts: { value: string; label: string }[] };
   skills: { title: string; intro: string; groups: SkillGroup[] };
+  pipeline: {
+    title: string;
+    intro: string;
+    caption: string;
+    steps: { name: string; desc: string; tools: string[] }[];
+  };
   experience: {
     title: string;
     items: {

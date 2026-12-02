@@ -32,6 +32,13 @@ export const en: Dictionary = {
     copied: "Copied",
     backToTop: "Back to top",
     builtWith: "Built with Next.js, TypeScript and Tailwind CSS.",
+    localTime: "in Tangier",
+    paletteOpen: "Open command palette",
+    palettePlaceholder: "Type a command or a section…",
+    paletteEmpty: "No results.",
+    paletteNav: "Navigate",
+    paletteActions: "Actions",
+    paletteLinks: "Links",
   },
   hero: {
     greeting: "Hi, I'm",
@@ -125,6 +132,19 @@ export const en: Dictionary = {
         title: "Tools & quality",
         items: ["Git / GitHub", "Unit & integration testing", "Code review", "Technical documentation"],
       },
+    ],
+  },
+  pipeline: {
+    title: "How I ship",
+    intro: "Every commit goes through the same chain, from code to production, with security built into each stage.",
+    caption: "LogiFlow's DevSecOps pipeline · GitHub Actions + AWS",
+    steps: [
+      { name: "Code", desc: "Hexagonal architecture, code review", tools: ["Git", "Spring Modulith"] },
+      { name: "Build", desc: "Reproducible images", tools: ["Maven", "Docker"] },
+      { name: "Test", desc: "Unit, integration, architecture rules", tools: ["JUnit", "Testcontainers", "ArchUnit"] },
+      { name: "Scan", desc: "Secrets, code, images and running app", tools: ["Gitleaks", "CodeQL", "Trivy", "OWASP ZAP"] },
+      { name: "Deploy", desc: "Infrastructure as code, OIDC federation", tools: ["Terraform", "Ansible", "AWS"] },
+      { name: "Observe", desc: "Continuous detection and audit", tools: ["CrowdSec", "GuardDuty", "CloudTrail"] },
     ],
   },
   experience: {

@@ -3,9 +3,12 @@ import { Instrument_Serif, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
+import { CommandPalette } from "./CommandPalette";
 import { Contact } from "./Contact";
+import { Effects } from "./Effects";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
+import { Pipeline } from "./Pipeline";
 import { Projects } from "./Projects";
 import { About, Education, Experience, Skills } from "./sections";
 import "../app/globals.css";
@@ -14,6 +17,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-instrument",
   display: "swap",
 });
@@ -99,14 +103,18 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
       </a>
       <Header dict={{ locale: dict.locale, nav: dict.nav, ui: dict.ui }} />
       <main id="main" className="rails mx-auto max-w-[56rem]">
+        <div aria-hidden="true" className="signal" />
         <Hero dict={dict} />
         <About dict={dict} />
         <Skills dict={dict} />
+        <Pipeline dict={dict} />
         <Experience dict={dict} />
         <Projects dict={dict} />
         <Education dict={dict} />
         <Contact dict={dict} />
       </main>
+      <CommandPalette dict={{ locale: dict.locale, nav: dict.nav, ui: dict.ui, hero: dict.hero }} />
+      <Effects />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

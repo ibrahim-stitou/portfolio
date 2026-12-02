@@ -57,11 +57,16 @@ export function Contact({ dict }: { dict: Dictionary }) {
         </Reveal>
       </Section>
 
-      <footer className="rule px-6 py-10 text-center sm:px-12">
+      <footer className="rule px-6 pt-12 text-center sm:px-12">
         <p className="font-display text-2xl">{contact.closing}</p>
         <p className="mt-3 text-xs text-subtle">
           © {new Date().getFullYear()} {site.name} · {ui.builtWith}
         </p>
+        <div aria-hidden="true" className="mt-10 overflow-hidden">
+          <p className="giant font-display -mb-[0.2em] select-none whitespace-nowrap text-[clamp(3.2rem,14.5vw,8.4rem)] leading-none">
+            Ibrahim <span className="italic">Stitou</span>
+          </p>
+        </div>
       </footer>
     </>
   );

@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUp, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/content/types";
+import { OPEN_PALETTE, toggleTheme } from "@/lib/theme";
 
 const SECTIONS = ["about", "skills", "experience", "projects", "education", "contact"] as const;
 
@@ -67,6 +68,17 @@ export function Header({ dict }: { dict: Pick<Dictionary, "locale" | "nav" | "ui
 
           <div className="flex items-center gap-1">
             <span aria-hidden="true" className="me-2 hidden h-4 w-px bg-border md:block" />
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
+              aria-label={dict.ui.paletteOpen}
+              title={dict.ui.paletteOpen}
+              aria-keyshortcuts="Control+K Meta+K"
+              className="flex h-8 items-center gap-2 rounded-lg border border-border bg-surface-2/60 px-2 text-subtle transition-colors hover:border-fg/30 hover:text-fg"
+            >
+              <Search className="size-3.5" aria-hidden="true" />
+              <kbd className="hidden text-[11px] sm:inline">Ctrl K</kbd>
+            </button>
             <a
               href={otherHref}
               hrefLang={otherCode.toLowerCase()}
@@ -124,20 +136,10 @@ export function Header({ dict }: { dict: Pick<Dictionary, "locale" | "nav" | "ui
 }
 
 function ThemeToggle({ label }: { label: string }) {
-  const toggle = () => {
-    const root = document.documentElement;
-    const next = root.classList.contains("dark") ? "light" : "dark";
-    root.classList.toggle("dark", next === "dark");
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage unavailable: theme still switches for this visit */
-    }
-  };
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={toggleTheme}
       aria-label={label}
       title={label}
       className="grid size-9 place-items-center rounded-lg text-subtle transition-colors hover:text-fg"

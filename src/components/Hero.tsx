@@ -2,6 +2,7 @@ import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
 import { GitHubIcon, LinkedInIcon } from "./icons";
+import { LocalTime } from "./LocalTime";
 
 const socialClass =
   "grid size-10 place-items-center rounded-xl border border-border bg-surface-2 text-muted transition-colors hover:border-fg/30 hover:text-fg";
@@ -9,8 +10,9 @@ const socialClass =
 export function Hero({ dict }: { dict: Dictionary }) {
   const { hero, about } = dict;
   return (
-    <section id="top" className="px-6 pb-16 pt-32 sm:px-12 sm:pb-20 sm:pt-40">
-      <div className="grid items-center gap-10 sm:grid-cols-[1fr_auto]">
+    <section id="top" className="spot spot-plain relative px-6 pb-16 pt-32 sm:px-12 sm:pb-20 sm:pt-40">
+      <div aria-hidden="true" className="hero-dots" />
+      <div className="relative grid items-center gap-10 sm:grid-cols-[1fr_auto]">
         <div>
           <p className="hero-in inline-flex items-center gap-2 text-[13px] text-subtle">
             <span className="relative flex size-1.5">
@@ -20,16 +22,20 @@ export function Hero({ dict }: { dict: Dictionary }) {
             {hero.availability}
           </p>
 
-          <div className="hero-in" style={{ animationDelay: "60ms" }}>
-            <h1 className="font-display mt-4 text-[3.4rem] sm:text-7xl">{site.name}</h1>
-            <p className="mt-2 text-[15px] text-subtle">{hero.roles.join(" · ")}</p>
-          </div>
+          <h1 className="font-display mt-4 text-[3.4rem] sm:text-7xl">
+            <span className="sr-only">{site.name}</span>
+            <AnimatedName name={site.name} />
+          </h1>
+          <p className="hero-in mt-2 text-[15px] text-subtle" style={{ animationDelay: "380ms" }}>
+            {hero.roles.join(" · ")}
+          </p>
 
           <div className="hero-in" style={{ animationDelay: "120ms" }}>
             <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-muted">{hero.pitch}</p>
-            <p className="mt-4 flex items-center gap-2 text-sm text-subtle">
+            <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-subtle">
               <MapPin className="size-4 shrink-0" aria-hidden="true" />
               {hero.location}
+              <LocalTime locale={dict.locale} label={dict.ui.localTime} />
             </p>
           </div>
         </div>
@@ -48,7 +54,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         </div>
       </div>
 
-      <div className="hero-in" style={{ animationDelay: "180ms" }}>
+      <div className="hero-in relative" style={{ animationDelay: "180ms" }}>
         <div className="mt-8 flex flex-wrap items-center gap-2">
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialClass}>
             <LinkedInIcon className="size-[18px] text-[#0a66c2] dark:text-[#4a9ae0]" />
@@ -85,5 +91,27 @@ export function Hero({ dict }: { dict: Dictionary }) {
         </a>
       </div>
     </section>
+  );
+}
+
+/** Name revealed letter by letter; the last word is set in italic. Decorative: the h1 carries an sr-only copy. */
+function AnimatedName({ name }: { name: string }) {
+  const words = name.split(" ");
+  let n = 0;
+  return (
+    <span aria-hidden="true">
+      {words.map((word, w) => (
+        <span key={word} className={w === words.length - 1 ? "italic" : undefined}>
+          {w > 0 && " "}
+          <span className="inline-block whitespace-nowrap">
+            {[...word].map((ch, i) => (
+              <span key={i} className="char" style={{ animationDelay: `${120 + n++ * 35}ms` }}>
+                {ch}
+              </span>
+            ))}
+          </span>
+        </span>
+      ))}
+    </span>
   );
 }
