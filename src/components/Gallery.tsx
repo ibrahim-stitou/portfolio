@@ -42,13 +42,13 @@ export function Gallery({ shots, ui }: { shots: Shot[]; ui: Ui }) {
       <button
         type="button"
         onClick={open}
-        className="group/shot relative block w-full overflow-hidden rounded-lg border border-border bg-surface-2"
+        className="group/shot relative block w-full overflow-hidden rounded-2xl border border-border bg-surface-2"
         aria-label={`${shot.alt} (${ui.screenshots})`}
       >
         <img
           src={`${shot.src}-sm.webp`}
           srcSet={srcSet(shot.src)}
-          sizes="(min-width: 1024px) 560px, 100vw"
+          sizes="(min-width: 896px) 870px, 100vw"
           alt={shot.alt}
           width={1600}
           height={900}
@@ -63,7 +63,7 @@ export function Gallery({ shots, ui }: { shots: Shot[]; ui: Ui }) {
         </span>
       </button>
 
-      <ul className="mt-3 grid grid-cols-6 gap-2" aria-label={ui.screenshots}>
+      <ul className="mt-2 grid grid-cols-6 gap-2" aria-label={ui.screenshots}>
         {shots.map((s, i) => (
           <li key={s.src}>
             <button
@@ -71,8 +71,8 @@ export function Gallery({ shots, ui }: { shots: Shot[]; ui: Ui }) {
               onClick={() => setCurrent(i)}
               aria-label={s.alt}
               aria-pressed={i === current}
-              className={`block w-full overflow-hidden rounded-md border transition ${
-                i === current ? "border-accent" : "border-border opacity-60 hover:opacity-100"
+              className={`block w-full overflow-hidden rounded-lg border transition ${
+                i === current ? "border-fg/50" : "border-border opacity-50 hover:opacity-100"
               }`}
             >
               <img
@@ -103,7 +103,7 @@ export function Gallery({ shots, ui }: { shots: Shot[]; ui: Ui }) {
           />
           <div className="mt-3 flex items-center justify-between gap-4">
             <p className="text-sm text-white/80">
-              <span className="font-mono">
+              <span className="tabular-nums">
                 {current + 1}/{shots.length}
               </span>{" "}
               · {shot.alt}

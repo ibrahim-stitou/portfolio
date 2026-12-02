@@ -3,41 +3,45 @@ import { Reveal } from "./Reveal";
 
 interface SectionProps {
   id: string;
-  index: string;
   title: string;
   intro?: string;
   children: ReactNode;
 }
 
-/** Shared section shell: numbered mono heading, optional intro, consistent spacing. */
-export function Section({ id, index, title, intro, children }: SectionProps) {
+/** Shared section shell: dashed rule on top, serif heading, optional intro. */
+export function Section({ id, title, intro, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="rule px-6 py-16 sm:px-12 sm:py-20">
       <Reveal>
-        <p className="font-mono text-sm text-accent">
-          <span aria-hidden="true">{index}. </span>
-          {`// ${id}`}
-        </p>
-        <h2 id={`${id}-title`} className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h2 id={`${id}-title`} className="font-display text-4xl sm:text-[2.6rem]">
           {title}
         </h2>
-        {intro && <p className="mt-3 max-w-2xl text-muted">{intro}</p>}
+        {intro && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{intro}</p>}
       </Reveal>
-      <div className="mt-10">{children}</div>
+      <div className="mt-9">{children}</div>
     </section>
   );
 }
 
+/** Small bordered chip, used for technologies and tags. */
 export function Badge({ children, accent = false }: { children: ReactNode; accent?: boolean }) {
   return (
     <span
-      className={
-        accent
-          ? "inline-flex items-center rounded-md border border-accent/30 bg-accent-soft px-2.5 py-1 font-mono text-xs text-accent"
-          : "inline-flex items-center rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs text-fg/85"
-      }
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[13px] ${
+        accent ? "border-accent/25 bg-accent-soft text-accent" : "border-border bg-surface-2 text-fg/85"
+      }`}
     >
       {children}
     </span>
   );
 }
+
+/** Tiny uppercase label above a group of items. */
+export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={`text-[11px] font-medium uppercase tracking-[0.14em] text-subtle ${className}`}>{children}</p>
+  );
+}
+
+/** Rounded card surface shared by experience, projects and stat blocks. */
+export const card = "rounded-[22px] border border-border bg-surface";

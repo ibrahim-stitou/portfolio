@@ -1,10 +1,7 @@
 import {
-  Award,
   BrainCircuit,
   Cloud,
   Database,
-  GraduationCap,
-  Languages,
   LayoutTemplate,
   type LucideIcon,
   Server,
@@ -13,58 +10,40 @@ import {
 } from "lucide-react";
 import type { Dictionary, SkillGroup } from "@/content/types";
 import { Reveal } from "./Reveal";
-import { Badge, Section } from "./Section";
+import { Badge, card, Eyebrow, Section } from "./Section";
 
-const skillIcons: Record<SkillGroup["id"], LucideIcon> = {
-  backend: Server,
-  frontend: LayoutTemplate,
-  data: Database,
-  ai: BrainCircuit,
-  devops: Cloud,
-  security: ShieldCheck,
-  tools: Wrench,
+const skillIcons: Record<SkillGroup["id"], { icon: LucideIcon; color: string }> = {
+  backend: { icon: Server, color: "text-orange-400" },
+  frontend: { icon: LayoutTemplate, color: "text-sky-400" },
+  data: { icon: Database, color: "text-emerald-400" },
+  ai: { icon: BrainCircuit, color: "text-violet-400" },
+  devops: { icon: Cloud, color: "text-blue-400" },
+  security: { icon: ShieldCheck, color: "text-rose-400" },
+  tools: { icon: Wrench, color: "text-amber-400" },
 };
 
 export function About({ dict }: { dict: Dictionary }) {
   const { about } = dict;
   return (
-    <Section id="about" index="01" title={about.title}>
-      <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-        <Reveal className="space-y-4 text-lg leading-relaxed text-muted">
-          {about.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
+    <Section id="about" title={about.title}>
+      <Reveal className="space-y-4 text-[17px] leading-[1.7] text-muted">
+        {about.paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </Reveal>
+      <Reveal delay={0.08}>
+        <dl className="mt-10 grid gap-3 sm:grid-cols-3">
+          {about.facts.map((fact) => (
+            <div key={fact.label} className={`${card} p-5`}>
+              <dt className="sr-only">{fact.label}</dt>
+              <dd>
+                <span className="font-display block text-[2.6rem]">{fact.value}</span>
+                <span className="mt-2 block text-[13px] leading-snug text-subtle">{fact.label}</span>
+              </dd>
+            </div>
           ))}
-        </Reveal>
-        <Reveal delay={0.1} className="space-y-4">
-          <figure className="relative mx-auto max-w-xs overflow-hidden rounded-2xl border border-border bg-surface lg:max-w-none">
-            <img
-              src="/portrait.webp"
-              srcSet="/portrait-sm.webp 280w, /portrait.webp 560w"
-              sizes="(min-width: 1024px) 360px, 320px"
-              alt={about.photoAlt}
-              width={560}
-              height={560}
-              loading="lazy"
-              decoding="async"
-              className="aspect-square w-full object-cover"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 font-mono text-xs text-white/90">
-              <span className="text-[#34d399]">ibrahim@tanger</span>:~$ <span className="caret" aria-hidden="true" />
-            </figcaption>
-          </figure>
-          <dl className="grid gap-3 sm:grid-cols-3">
-            {about.facts.map((fact) => (
-              <div key={fact.label} className="rounded-xl border border-border bg-surface p-4">
-                <dt className="sr-only">{fact.label}</dt>
-                <dd>
-                  <span className="block font-mono text-xl font-semibold text-accent">{fact.value}</span>
-                  <span className="mt-1 block text-sm text-muted">{fact.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
+        </dl>
+      </Reveal>
     </Section>
   );
 }
@@ -72,31 +51,23 @@ export function About({ dict }: { dict: Dictionary }) {
 export function Skills({ dict }: { dict: Dictionary }) {
   const { skills } = dict;
   return (
-    <Section id="skills" index="02" title={skills.title} intro={skills.intro}>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id="skills" title={skills.title} intro={skills.intro}>
+      <div className="space-y-7">
         {skills.groups.map((group, i) => {
-          const Icon = skillIcons[group.id];
+          const { icon: Icon, color } = skillIcons[group.id];
           return (
-            <Reveal
-              key={group.id}
-              delay={(i % 3) * 0.05}
-              className={group.id === "devops" ? "sm:col-span-2 lg:col-span-2" : undefined}
-            >
-              <div className="h-full rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/50">
-                <h3 className="flex items-center gap-2.5 font-semibold">
-                  <span className="grid size-8 place-items-center rounded-lg bg-accent-soft text-accent">
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
-                  {group.title}
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li key={item}>
-                      <Badge>{item}</Badge>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <Reveal key={group.id} delay={Math.min(i, 3) * 0.04}>
+              <Eyebrow className="flex items-center gap-2">
+                <Icon className={`size-3.5 ${color}`} aria-hidden="true" />
+                {group.title}
+              </Eyebrow>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item}>
+                    <Badge>{item}</Badge>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           );
         })}
@@ -108,41 +79,47 @@ export function Skills({ dict }: { dict: Dictionary }) {
 export function Experience({ dict }: { dict: Dictionary }) {
   const { experience } = dict;
   return (
-    <Section id="experience" index="03" title={experience.title}>
-      <ol className="relative border-s border-border">
+    <Section id="experience" title={experience.title}>
+      <ol className="space-y-5">
         {experience.items.map((job) => (
-          <li key={job.company + job.period} className="ms-6 pb-2">
-            <span
-              aria-hidden="true"
-              className="absolute -start-[5px] mt-2 size-2.5 rounded-full bg-accent ring-4 ring-bg"
-            />
+          <li key={job.company + job.period}>
             <Reveal>
-              <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="text-xl font-semibold">
-                    {job.role} <span className="text-accent">· {job.company}</span>
-                  </h3>
-                  <p className="font-mono text-sm text-muted">{job.period}</p>
+              <article className={`${card} p-6 sm:p-8`}>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="font-display grid size-14 shrink-0 place-items-center rounded-2xl border border-border bg-surface-2 text-2xl"
+                    >
+                      {job.company.slice(0, 1)}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-3xl">{job.role}</h3>
+                      <p className="mt-1 text-[15px] text-muted">
+                        {job.company} · {job.place}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-start sm:text-end">
+                    <span className="inline-flex rounded-full border border-border px-3 py-0.5 text-xs text-muted">
+                      {job.note}
+                    </span>
+                    <p className="mt-2 text-[13px] text-subtle">{job.period}</p>
+                  </div>
                 </div>
-                <p className="mt-1 text-sm text-muted">
-                  {job.place} · {job.note}
-                </p>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-6 list-disc space-y-2.5 ps-5 text-[15px] leading-relaxed text-muted marker:text-subtle">
                   {job.bullets.map((b) => (
-                    <li key={b} className="flex gap-3 leading-relaxed text-muted">
-                      <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{b}</span>
-                    </li>
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
                 <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
                   {job.tags.map((t) => (
                     <li key={t}>
-                      <Badge accent>{t}</Badge>
+                      <Badge>{t}</Badge>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             </Reveal>
           </li>
         ))}
@@ -151,66 +128,56 @@ export function Experience({ dict }: { dict: Dictionary }) {
   );
 }
 
+const endYear = (period: string) => period.split(/[–-]/).pop()?.trim() ?? period;
+
 export function Education({ dict }: { dict: Dictionary }) {
   const { education } = dict;
   return (
-    <Section id="education" index="05" title={education.title}>
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <ol className="space-y-4">
-          {education.degrees.map((d, i) => (
-            <li key={d.title}>
-              <Reveal delay={i * 0.05} className="flex gap-4 rounded-xl border border-border bg-surface p-5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
-                  <GraduationCap className="size-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-semibold leading-snug">{d.title}</h3>
-                  <p className="mt-1 text-sm text-muted">
-                    {d.school} · <span className="font-mono">{d.period}</span>
-                  </p>
-                  {d.detail && <p className="mt-1 text-sm text-accent">{d.detail}</p>}
-                </div>
-              </Reveal>
+    <Section id="education" title={education.title}>
+      <Reveal>
+        <ol className="divide-y divide-border border-y border-border">
+          {education.degrees.map((d) => (
+            <li key={d.title} className="grid grid-cols-[5.5rem_1fr] gap-x-6 gap-y-1 py-5 sm:grid-cols-[7rem_1fr_auto]">
+              <div>
+                <span className="font-display block text-3xl">{endYear(d.period)}</span>
+                <span className="mt-1 block text-[10px] uppercase tracking-[0.14em] text-subtle">{d.school}</span>
+              </div>
+              <div>
+                <h3 className="text-[15px] font-medium leading-snug">{d.title}</h3>
+                {d.detail && <p className="mt-1 text-sm text-muted">{d.detail}</p>}
+              </div>
+              <p className="col-start-2 text-xs text-subtle sm:col-start-auto sm:pt-1">{d.period}</p>
             </li>
           ))}
         </ol>
+      </Reveal>
 
-        <div className="space-y-6">
-          <Reveal delay={0.1}>
-            <div className="rounded-xl border border-border bg-surface p-5">
-              <h3 className="flex items-center gap-2 font-semibold">
-                <Award className="size-5 text-accent" aria-hidden="true" />
-                {education.certTitle}
-              </h3>
-              <ul className="mt-4 divide-y divide-border">
-                {education.certs.map((c) => (
-                  <li key={c.title} className="py-3 first:pt-0 last:pb-0">
-                    <p className="font-medium">{c.title}</p>
-                    <p className="mt-0.5 text-sm text-muted">
-                      {c.issuer} · <span className="font-mono">{c.date}</span>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="rounded-xl border border-border bg-surface p-5">
-              <h3 className="flex items-center gap-2 font-semibold">
-                <Languages className="size-5 text-accent" aria-hidden="true" />
-                {education.langTitle}
-              </h3>
-              <ul className="mt-4 space-y-2">
-                {education.languages.map((l) => (
-                  <li key={l.name} className="flex justify-between gap-4 text-sm">
-                    <span className="font-medium">{l.name}</span>
-                    <span className="text-muted">{l.level}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
+      <div className="mt-12 grid gap-10 sm:grid-cols-[1.5fr_1fr]">
+        <Reveal delay={0.05}>
+          <Eyebrow>{education.certTitle}</Eyebrow>
+          <ul className="mt-3 divide-y divide-border">
+            {education.certs.map((c) => (
+              <li key={c.title} className="flex items-baseline justify-between gap-4 py-3">
+                <div>
+                  <p className="text-[15px] font-medium">{c.title}</p>
+                  <p className="mt-0.5 text-sm text-muted">{c.issuer}</p>
+                </div>
+                <span className="shrink-0 text-xs text-subtle">{c.date}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Eyebrow>{education.langTitle}</Eyebrow>
+          <ul className="mt-3 divide-y divide-border">
+            {education.languages.map((l) => (
+              <li key={l.name} className="flex items-baseline justify-between gap-4 py-3 text-[15px]">
+                <span className="font-medium">{l.name}</span>
+                <span className="text-sm text-muted">{l.level}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </Section>
   );
