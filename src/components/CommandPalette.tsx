@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Copy, CornerDownLeft, DraftingCompass, Download, Hash, Languages, Search, SunMoon } from "lucide-react";
+import { ArrowUpRight, Copy, CornerDownLeft, Download, DraftingCompass, Hash, Languages, Search, SunMoon, Terminal as TerminalIcon } from "lucide-react";
 import { type ComponentType, type SVGProps, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
-import { OPEN_PALETTE, toggleBlueprint, toggleTheme } from "@/lib/theme";
+import { OPEN_PALETTE, OPEN_TERMINAL, toggleBlueprint, toggleTheme } from "@/lib/theme";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -75,6 +75,13 @@ export function CommandPalette({
         label: ui.copyEmail,
         icon: Copy,
         run: () => void navigator.clipboard?.writeText(site.email).catch(() => {}),
+      },
+      {
+        id: "terminal",
+        group: ui.paletteActions,
+        label: dict.locale === "fr" ? "Ouvrir le terminal (T)" : "Open the terminal (T)",
+        icon: TerminalIcon,
+        run: () => window.dispatchEvent(new Event(OPEN_TERMINAL)),
       },
       { id: "theme", group: ui.paletteActions, label: ui.toggleTheme, icon: SunMoon, run: () => toggleTheme() },
       { id: "blueprint", group: ui.paletteActions, label: `${ui.blueprint} (B)`, icon: DraftingCompass, run: toggleBlueprint },

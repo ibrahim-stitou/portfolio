@@ -4,6 +4,7 @@ import type { Dictionary } from "@/content/types";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { GitPulse } from "./GitPulse";
 import { LocalTime } from "./LocalTime";
+import { TerminalButton } from "./Terminal";
 
 const socialClass =
   "grid size-10 place-items-center rounded-xl border border-border bg-surface-2 text-muted transition-colors hover:border-fg/30 hover:text-fg";
@@ -92,6 +93,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
             {hero.cvAlt} (PDF)
           </a>
           <GitPulse locale={dict.locale} label={dict.ui.lastPush} />
+          <TerminalButton label={dict.locale === "fr" ? "ouvrir le terminal" : "open the terminal"} />
         </div>
       </div>
     </section>

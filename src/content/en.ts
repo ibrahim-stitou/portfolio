@@ -40,7 +40,7 @@ export const en: Dictionary = {
     paletteActions: "Actions",
     paletteLinks: "Links",
     blueprint: "Blueprint mode",
-    blueprintHint: "Tip: press B to see the site as a blueprint.",
+    blueprintHint: "Tip: press B for the blueprint view, T to open the terminal.",
     lastPush: "Last push",
   },
   hero: {

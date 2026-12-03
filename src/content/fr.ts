@@ -40,7 +40,7 @@ export const fr: Dictionary = {
     paletteActions: "Actions",
     paletteLinks: "Liens",
     blueprint: "Mode plan",
-    blueprintHint: "Astuce : appuyez sur B pour voir le plan du site.",
+    blueprintHint: "Astuce : B pour voir le plan du site, T pour ouvrir le terminal.",
     lastPush: "Dernier push",
   },
   hero: {

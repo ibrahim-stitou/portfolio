@@ -44,3 +44,6 @@ export function toggleBlueprint() {
 
 /** Event the header button dispatches to open the command palette. */
 export const OPEN_PALETTE = "open-command-palette";
+
+/** Event that opens the terminal (hero button, command palette). */
+export const OPEN_TERMINAL = "open-terminal";

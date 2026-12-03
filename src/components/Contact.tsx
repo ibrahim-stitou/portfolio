@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
+import { CommitComposer } from "./CommitComposer";
 import { CopyButton } from "./CopyButton";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { Reveal } from "./Reveal";
@@ -34,6 +35,8 @@ export function Contact({ dict }: { dict: Dictionary }) {
               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-emerald-400" />
               {contact.availability}
             </p>
+
+            <CommitComposer locale={dict.locale} />
 
             <ul className="mt-8 grid gap-2 border-t border-border pt-6 sm:grid-cols-2">
               {channels.map(({ icon: Icon, label, href, external }) => (

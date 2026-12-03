@@ -12,6 +12,7 @@ import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Pipeline } from "./Pipeline";
 import { Projects } from "./Projects";
+import { Terminal } from "./Terminal";
 import { About, Education, Experience, Skills } from "./sections";
 import "../app/globals.css";
 
@@ -131,6 +132,7 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
           evolution: dict.evolution,
         }}
       />
+      <Terminal dict={dict} />
       <TitleBlock dict={dict} />
       <Effects />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -42,6 +42,9 @@ export function Effects() {
       toggleBlueprint();
     };
 
+    const stopDecrypt = decryptHeadings();
+    greetConsole();
+
     onScroll();
     window.addEventListener("keydown", onKey);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -54,7 +57,78 @@ export function Effects() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       document.removeEventListener("pointermove", onPointer);
+      stopDecrypt();
     };
   }, []);
   return null;
+}
+
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/\\|{}";
+
+/**
+ * Section titles "decrypt" the first time they scroll into view: letters resolve left to right
+ * out of random glyphs. Screen readers get the real title through aria-label meanwhile.
+ */
+function decryptHeadings() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  const frames: number[] = [];
+  const run = (el: HTMLElement) => {
+    const text = el.textContent ?? "";
+    if (!text.trim()) return;
+    el.setAttribute("aria-label", text);
+    const total = 26;
+    let frame = 0;
+    const tick = () => {
+      const done = frame / total;
+      el.textContent = [...text]
+        .map((ch, i) => (ch === " " || i / text.length < done ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+        .join("");
+      if (frame++ < total) frames.push(requestAnimationFrame(tick));
+      else {
+        el.textContent = text;
+        el.removeAttribute("aria-label");
+      }
+    };
+    tick();
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        run(e.target as HTMLElement);
+      }
+    },
+    { threshold: 0.9 },
+  );
+  document.querySelectorAll<HTMLElement>("main h2[data-code]").forEach((h) => h.childElementCount === 0 && io.observe(h));
+  return () => {
+    io.disconnect();
+    frames.forEach(cancelAnimationFrame);
+  };
+}
+
+/** A note for whoever opens the devtools, plus a hire() helper. Logged once per page load. */
+function greetConsole() {
+  const w = window as Window & { hire?: () => string; __greeted?: boolean };
+  if (w.__greeted) return;
+  w.__greeted = true;
+  const fr = document.documentElement.lang === "fr";
+  const email = "stitou.brahim.stitou@gmail.com";
+  w.hire = () => {
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(fr ? "Vu dans la console" : "Found you in the console")}`;
+    return fr ? "Ouverture de votre messagerie…" : "Opening your mail client…";
+  };
+  console.log(
+    "%cIbrahim %cStitou",
+    "font: 400 34px 'Instrument Serif', Georgia, serif; color: #e4e4e7;",
+    "font: italic 400 34px 'Instrument Serif', Georgia, serif; color: #7c9cff;",
+  );
+  console.log(
+    fr
+      ? "%cVous lisez la console ? On devrait parler.\n%cTapez hire() pour m'écrire, ou appuyez sur T pour ouvrir le terminal du site."
+      : "%cReading the console? We should talk.\n%cType hire() to write to me, or press T to open the site's terminal.",
+    "font: 13px system-ui, sans-serif; color: #a1a1aa;",
+    "font: 12px ui-monospace, monospace; color: #7c9cff;",
+  );
 }
