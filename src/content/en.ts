@@ -174,6 +174,98 @@ export const en: Dictionary = {
       github: { label: "GitHub Actions", desc: "CI/CD without static keys: OIDC federation to AWS, then deployment via SSM Run Command." },
     },
   },
+  evolution: {
+    title: "Evolution",
+    kicker: "2024 · Full stack health platform",
+    summary:
+      "A three-in-one app for taking care of your health: calorie tracking, workout programmes and a multi-vendor online store, behind a single account.",
+    player: {
+      label: "Video demo",
+      chapters: "Chapters",
+      speed: "Speed",
+      watch: "See it in the demo",
+      length: "10 min 28 s",
+    },
+    chapters: [
+      { t: 0, label: "Landing page" },
+      { t: 10, label: "Sign-in & Google" },
+      { t: 60, label: "Profile" },
+      { t: 85, label: "Calories" },
+      { t: 166, label: "Exercises & workouts" },
+      { t: 297, label: "Store" },
+      { t: 393, label: "Cart & checkout" },
+      { t: 479, label: "Seller area" },
+    ],
+    modules: [
+      {
+        id: "calories",
+        title: "Calories",
+        tagline: "Know what you eat",
+        features: [
+          "5-step questionnaire to compute daily calorie needs",
+          "SMART goals and a protein, carb and fat split",
+          "Meal log with nutrition facts (API Ninjas)",
+          "Weight tracking over time",
+        ],
+        chapter: 3,
+      },
+      {
+        id: "exercises",
+        title: "Exercises",
+        tagline: "Train with a plan",
+        features: [
+          "Open-source exercise library (free-exercise-db), filtered by category, level and equipment",
+          "Detailed sheets: instructions, target muscles, equipment",
+          "Favourites and custom workouts, exercise by exercise",
+          "Workouts and exercises marked as done",
+        ],
+        chapter: 4,
+      },
+      {
+        id: "store",
+        title: "Store",
+        tagline: "Buy the right products",
+        features: [
+          "Filterable catalogue (category, type, price), sizes and colours",
+          "Customer reviews, wishlist, cart and 3-step checkout",
+          "Seller area: subscription plan, sales statistics, product management",
+          "Admin back office: products, categories, customers, orders, review moderation",
+        ],
+        chapter: 5,
+      },
+    ],
+    stats: [
+      { value: "92", label: "REST API routes" },
+      { value: "46", label: "database migrations" },
+      { value: "3", label: "roles: customer, seller, admin" },
+    ],
+    stack: ["React 18", "Redux", "React Router", "MUI", "Ant Design", "Chart.js", "GSAP", "Laravel 10", "Sanctum", "MySQL", "Google OAuth"],
+    repoLabel: "Source code",
+    then: {
+      title: "Evolution, literally",
+      intro: "The name turned out to fit. Two years later, here is what changed in the way I build an application.",
+      from: {
+        year: "2024",
+        label: "Evolution",
+        items: [
+          "Untyped JavaScript",
+          "Business logic inside controllers",
+          "No automated tests",
+          "Run locally, no containers or CI",
+        ],
+      },
+      to: {
+        year: "2026",
+        label: "GES-CARS · LogiFlow",
+        items: [
+          "Typed code: TypeScript and Java",
+          "Business modules, hexagonal architecture",
+          "Unit, integration and architecture tests",
+          "Docker, CI/CD and AWS in Terraform, built-in AI",
+        ],
+      },
+    },
+  },
   journey: {
     main: "education",
     work: "tarmiz",

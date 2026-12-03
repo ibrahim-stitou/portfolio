@@ -22,4 +22,5 @@ export const repos = {
     api: gh("car-rental-api"),
     client: gh("car-rental-client"),
   },
+  evolution: gh("evolution-"),
 } as const;

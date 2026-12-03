@@ -16,7 +16,17 @@ interface Command {
   run: () => void;
 }
 
-const SECTIONS = ["about", "skills", "pipeline", "experience", "projects", "architecture", "education", "contact"] as const;
+const SECTIONS = [
+  "about",
+  "skills",
+  "pipeline",
+  "experience",
+  "projects",
+  "architecture",
+  "evolution",
+  "education",
+  "contact",
+] as const;
 
 /** Accent- and case-insensitive match, so "experience" finds "Expérience". */
 const fold = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -32,14 +42,15 @@ function download(href: string) {
 export function CommandPalette({
   dict,
 }: {
-  dict: Pick<Dictionary, "locale" | "nav" | "ui" | "hero" | "pipeline" | "architecture">;
+  dict: Pick<Dictionary, "locale" | "nav" | "ui" | "hero" | "pipeline" | "architecture" | "evolution">;
 }) {
   const { ui, nav, hero } = dict;
   const pipelineTitle = dict.pipeline.title;
   const architectureTitle = dict.architecture.title;
+  const evolutionTitle = `${dict.evolution.title} · ${dict.evolution.kicker.split(" · ")[0]}`;
   const sectionLabel = useMemo<Record<(typeof SECTIONS)[number], string>>(
-    () => ({ ...nav, pipeline: pipelineTitle, architecture: architectureTitle }),
-    [nav, pipelineTitle, architectureTitle],
+    () => ({ ...nav, pipeline: pipelineTitle, architecture: architectureTitle, evolution: evolutionTitle }),
+    [nav, pipelineTitle, architectureTitle, evolutionTitle],
   );
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);

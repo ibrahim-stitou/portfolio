@@ -442,6 +442,23 @@ dialog input:focus-visible {
   fill: var(--subtle);
 }
 
+/* ---------- Evolution: then → now arrow (Evolution.tsx) ---------- */
+.evo-arrow svg {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge {
+  50% {
+    translate: 4px 0;
+  }
+}
+@media (max-width: 767px) {
+  @keyframes nudge {
+    50% {
+      translate: 0 4px;
+    }
+  }
+}
+
 /* ---------- Journey graph (Journey.tsx) ---------- */
 .journey-node.is-head::after {
   content: "";
@@ -628,6 +645,7 @@ dialog::backdrop {
   .pipe-node,
   .pipe-name,
   .journey-node.is-head::after,
+  .evo-arrow svg,
   .char {
     animation: none;
   }

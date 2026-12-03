@@ -7,6 +7,7 @@ import { CommandPalette } from "./CommandPalette";
 import { Architecture } from "./Architecture";
 import { Contact } from "./Contact";
 import { Effects } from "./Effects";
+import { Evolution } from "./Evolution";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Pipeline } from "./Pipeline";
@@ -115,6 +116,7 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
         <Experience dict={dict} />
         <Projects dict={dict} />
         <Architecture dict={dict} />
+        <Evolution dict={dict} />
         <Education dict={dict} />
         <Contact dict={dict} />
       </main>
@@ -126,6 +128,7 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
           hero: dict.hero,
           pipeline: dict.pipeline,
           architecture: dict.architecture,
+          evolution: dict.evolution,
         }}
       />
       <TitleBlock dict={dict} />

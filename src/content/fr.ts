@@ -174,6 +174,98 @@ export const fr: Dictionary = {
       github: { label: "GitHub Actions", desc: "CI/CD sans clé statique : fédération OIDC vers AWS, puis déploiement par SSM Run Command." },
     },
   },
+  evolution: {
+    title: "Evolution",
+    kicker: "2024 · Plateforme santé full stack",
+    summary:
+      "Une application trois-en-un pour prendre soin de sa santé : suivi des calories, programmes d'exercices et boutique en ligne multi-vendeurs, derrière un seul compte.",
+    player: {
+      label: "Démo vidéo",
+      chapters: "Chapitres",
+      speed: "Vitesse",
+      watch: "Voir dans la démo",
+      length: "10 min 28 s",
+    },
+    chapters: [
+      { t: 0, label: "Page d'accueil" },
+      { t: 10, label: "Connexion & Google" },
+      { t: 60, label: "Profil" },
+      { t: 85, label: "Calories" },
+      { t: 166, label: "Exercices & séances" },
+      { t: 297, label: "Boutique" },
+      { t: 393, label: "Panier & commande" },
+      { t: 479, label: "Espace vendeur" },
+    ],
+    modules: [
+      {
+        id: "calories",
+        title: "Calories",
+        tagline: "Savoir ce qu'on mange",
+        features: [
+          "Questionnaire en 5 étapes pour calculer le besoin calorique",
+          "Objectifs SMART et répartition protéines, glucides, lipides",
+          "Journal des repas avec valeurs nutritionnelles (API Ninjas)",
+          "Suivi du poids dans le temps",
+        ],
+        chapter: 3,
+      },
+      {
+        id: "exercises",
+        title: "Exercices",
+        tagline: "Bouger avec un plan",
+        features: [
+          "Bibliothèque d'exercices open source (free-exercise-db), filtrable par catégorie, niveau et équipement",
+          "Fiches détaillées : instructions, muscles ciblés, matériel",
+          "Favoris et séances personnalisées, exercice par exercice",
+          "Séances et exercices marqués comme terminés",
+        ],
+        chapter: 4,
+      },
+      {
+        id: "store",
+        title: "Boutique",
+        tagline: "Acheter les bons produits",
+        features: [
+          "Catalogue filtrable (catégorie, type, prix), tailles et couleurs",
+          "Avis clients, liste d'envies, panier et commande en 3 étapes",
+          "Espace vendeur : abonnement, statistiques de ventes, gestion des produits",
+          "Back-office admin : produits, catégories, clients, commandes, modération des avis",
+        ],
+        chapter: 5,
+      },
+    ],
+    stats: [
+      { value: "92", label: "routes d'API REST" },
+      { value: "46", label: "migrations de base de données" },
+      { value: "3", label: "rôles : client, vendeur, admin" },
+    ],
+    stack: ["React 18", "Redux", "React Router", "MUI", "Ant Design", "Chart.js", "GSAP", "Laravel 10", "Sanctum", "MySQL", "Google OAuth"],
+    repoLabel: "Code source",
+    then: {
+      title: "Evolution, littéralement",
+      intro: "Le nom tombait bien. Deux ans plus tard, voici ce qui a changé dans ma façon de construire une application.",
+      from: {
+        year: "2024",
+        label: "Evolution",
+        items: [
+          "JavaScript, sans typage",
+          "Logique métier dans les contrôleurs",
+          "Pas de tests automatisés",
+          "Lancée en local, sans conteneurs ni CI",
+        ],
+      },
+      to: {
+        year: "2026",
+        label: "GES-CARS · LogiFlow",
+        items: [
+          "Code typé : TypeScript et Java",
+          "Modules métier, architecture hexagonale",
+          "Tests unitaires, d'intégration et d'architecture",
+          "Docker, CI/CD et AWS en Terraform, IA intégrée",
+        ],
+      },
+    },
+  },
   journey: {
     main: "formation",
     work: "tarmiz",

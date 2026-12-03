@@ -4,15 +4,23 @@ import { Reveal } from "./Reveal";
 interface SectionProps {
   id: string;
   title: string;
+  /** Small label above the title. */
+  kicker?: string;
   intro?: string;
   children: ReactNode;
 }
 
 /** Shared section shell: dashed rule on top, serif heading, optional intro. */
-export function Section({ id, title, intro, children }: SectionProps) {
+export function Section({ id, title, kicker, intro, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="rule px-6 py-16 sm:px-12 sm:py-20">
       <Reveal>
+        {kicker && (
+          <p className="mb-3 flex items-center gap-2 text-xs text-subtle">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+            {kicker}
+          </p>
+        )}
         <h2 id={`${id}-title`} data-code={`DWG · ${id.toUpperCase()}`} className="font-display text-4xl sm:text-[2.6rem]">
           {title}
         </h2>

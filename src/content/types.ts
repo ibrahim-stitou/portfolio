@@ -104,6 +104,23 @@ export interface Dictionary {
     ec2: string;
     nodes: Record<ArchNodeId, { label?: string; desc: string }>;
   };
+  evolution: {
+    title: string;
+    kicker: string;
+    summary: string;
+    player: { label: string; chapters: string; speed: string; watch: string; length: string };
+    chapters: { t: number; label: string }[];
+    modules: { id: "calories" | "exercises" | "store"; title: string; tagline: string; features: string[]; chapter: number }[];
+    stats: { value: string; label: string }[];
+    stack: string[];
+    repoLabel: string;
+    then: {
+      title: string;
+      intro: string;
+      from: { year: string; label: string; items: string[] };
+      to: { year: string; label: string; items: string[] };
+    };
+  };
   journey: {
     main: string;
     work: string;
