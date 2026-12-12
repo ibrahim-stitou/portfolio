@@ -23,4 +23,8 @@ export const repos = {
     client: gh("car-rental-client"),
   },
   evolution: gh("evolution-"),
+  atlas: {
+    source: gh("atlas"),
+    releases: gh("atlas-releases"),
+  },
 } as const;

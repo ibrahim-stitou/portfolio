@@ -298,8 +298,36 @@ export const en: Dictionary = {
   },
   projects: {
     title: "Featured projects",
-    intro: "Two complete applications, from architecture to deployment. The code is public.",
+    intro: "Three complete applications, from architecture to production. The code is public.",
     items: [
+      {
+        id: "atlas",
+        title: "Atlas",
+        kicker: "Desktop code editor · open source",
+        summary:
+          "A lightweight code editor for Windows, macOS and Linux with Claude Code built into a dedicated panel: it reads the project, edits files and runs commands, with every action going through a permission prompt and a change review. Designed and built on my own, released under the GPL-3.0 license.",
+        highlights: [
+          "Rust core (Tauri 2) split into crates: file system, Claude Code sessions, Git, language servers (LSP) and terminal (PTY); SolidJS + TypeScript UI with a CodeMirror 6 editor.",
+          "Claude Code driven as a subprocess: streaming event feed, per-action permissions, change review, resumable sessions, MCP servers, live cost and context usage.",
+          "Full IDE tooling: built-in Git (side-by-side diff, hunk staging), debugger (DAP: conditional breakpoints, variables, call stack), tabbed terminal, project-wide search and replace, command palette.",
+          "Automated releases: a Git tag triggers builds on three operating systems in GitHub Actions (NSIS, MSI, universal DMG, AppImage, deb, rpm) and signed automatic updates.",
+          "Quality: Vitest unit tests, Rust tests and Playwright end-to-end tests, warning-free Clippy in CI; Lumen → Atlas migration that carries over settings, history and API keys without loss.",
+        ],
+        stack: ["Rust", "Tauri 2", "SolidJS", "TypeScript", "CodeMirror 6", "xterm.js", "LSP", "DAP", "Claude Code", "GitHub Actions", "Vitest", "Playwright"],
+        repos: [
+          { label: "atlas", href: repos.atlas.source },
+          { label: "installers", href: repos.atlas.releases },
+        ],
+        demo: { src: "/projects/atlas/demo.mp4", poster: "/projects/atlas/poster.webp", label: "Atlas demo: quick open, Claude edits the code, Git diff review, command palette, light theme and terminal" },
+        shots: [
+          { src: "/projects/atlas/claude", alt: "Atlas: the editor and the Claude panel, which just added a method and its test" },
+          { src: "/projects/atlas/git", alt: "Atlas: side-by-side Git diff with hunk staging" },
+          { src: "/projects/atlas/debug", alt: "Atlas: debugging session with breakpoints and variables" },
+          { src: "/projects/atlas/palette", alt: "Atlas: command palette grouped by category" },
+          { src: "/projects/atlas/light", alt: "Atlas: light theme with the built-in terminal" },
+          { src: "/projects/atlas/welcome", alt: "Atlas: welcome screen" },
+        ],
+      },
       {
         id: "logiflow",
         title: "LogiFlow",

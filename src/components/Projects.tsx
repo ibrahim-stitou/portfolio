@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Dictionary } from "@/content/types";
+import { DemoVideo } from "./DemoVideo";
 import { Gallery } from "./Gallery";
 import { GitHubIcon } from "./icons";
 import { Reveal } from "./Reveal";
@@ -13,7 +14,11 @@ export function Projects({ dict }: { dict: Dictionary }) {
         {projects.items.map((project) => (
           <Reveal key={project.id}>
             <article aria-labelledby={`${project.id}-title`} className={`${card} p-3`}>
-              <Gallery shots={project.shots} ui={ui} />
+              <Gallery
+                shots={project.shots}
+                ui={ui}
+                lead={project.demo && <DemoVideo {...project.demo} />}
+              />
 
               <div className="px-3 pb-4 pt-6 sm:px-5 sm:pb-6">
                 <Eyebrow>{project.kicker}</Eyebrow>

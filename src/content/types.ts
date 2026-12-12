@@ -21,6 +21,8 @@ export interface Project {
   stack: string[];
   repos: Link[];
   shots: Shot[];
+  /** Optional looping demo shown above the screenshots (muted, autoplay). */
+  demo?: { src: string; poster: string; label: string };
 }
 
 export interface SkillGroup {

@@ -6,6 +6,7 @@ import sharp from "sharp";
 
 const LOGIFLOW = "C:/laragon/www/LogiFlow/logiflow-repport/figures";
 const GES = "C:/laragon/www/GES-CARS-2026/documentation/captures-ecran";
+const ATLAS = "C:/Users/lenovo/lumen/docs/assets";
 const OUT = path.resolve("public/projects");
 
 const sources = {
@@ -24,6 +25,14 @@ const sources = {
     ["facture", `${GES}/07-facturation/02-detail-facture.png`],
     ["permissions", `${GES}/14-utilisateurs-roles/04-permissions-role.png`],
     ["dark", `${GES}/02-tableau-de-bord/04-tableau-de-bord-theme-sombre.png`],
+  ],
+  atlas: [
+    ["claude", `${ATLAS}/screenshot-claude.png`],
+    ["git", `${ATLAS}/screenshot-git.png`],
+    ["debug", `${ATLAS}/screenshot-debug.png`],
+    ["palette", `${ATLAS}/screenshot-palette.png`],
+    ["light", `${ATLAS}/screenshot-light.png`],
+    ["welcome", `${ATLAS}/screenshot-welcome.png`],
   ],
 };
 

@@ -8,8 +8,11 @@ type Ui = Dictionary["ui"];
 
 const srcSet = (src: string) => `${src}-sm.webp 720w, ${src}.webp 1600w`;
 
-/** Main screenshot + thumbnails; opens a keyboard-accessible lightbox (native <dialog>). */
-export function Gallery({ shots, ui }: { shots: Shot[]; ui: Ui }) {
+/**
+ * Main screenshot + thumbnails; opens a keyboard-accessible lightbox (native <dialog>).
+ * With `lead` (e.g. a demo video) in place of the main screenshot, each thumbnail opens the lightbox directly.
+ */
+export function Gallery({ shots, ui, lead }: { shots: Shot[]; ui: Ui; lead?: React.ReactNode }) {
   const [current, setCurrent] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -39,40 +42,49 @@ export function Gallery({ shots, ui }: { shots: Shot[]; ui: Ui }) {
 
   return (
     <div>
-      <button
-        type="button"
-        onClick={open}
-        className="group/shot relative block w-full overflow-hidden rounded-2xl border border-border bg-surface-2"
-        aria-label={`${shot.alt} (${ui.screenshots})`}
-      >
-        <img
-          src={`${shot.src}-sm.webp`}
-          srcSet={srcSet(shot.src)}
-          sizes="(min-width: 896px) 870px, 100vw"
-          alt={shot.alt}
-          width={1600}
-          height={900}
-          loading="lazy"
-          decoding="async"
-          className={`aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover/shot:scale-[1.02] ${
-            shot.tall ? "object-top" : "object-left-top"
-          }`}
-        />
-        <span className="absolute end-3 top-3 grid size-8 place-items-center rounded-md bg-black/60 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100">
-          <Maximize2 className="size-4" aria-hidden="true" />
-        </span>
-      </button>
+      {lead ?? (
+        <button
+          type="button"
+          onClick={open}
+          className="group/shot relative block w-full overflow-hidden rounded-2xl border border-border bg-surface-2"
+          aria-label={`${shot.alt} (${ui.screenshots})`}
+        >
+          <img
+            src={`${shot.src}-sm.webp`}
+            srcSet={srcSet(shot.src)}
+            sizes="(min-width: 896px) 870px, 100vw"
+            alt={shot.alt}
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className={`aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover/shot:scale-[1.02] ${
+              shot.tall ? "object-top" : "object-left-top"
+            }`}
+          />
+          <span className="absolute end-3 top-3 grid size-8 place-items-center rounded-md bg-black/60 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100">
+            <Maximize2 className="size-4" aria-hidden="true" />
+          </span>
+        </button>
+      )}
 
       <ul className="mt-2 grid grid-cols-6 gap-2" aria-label={ui.screenshots}>
         {shots.map((s, i) => (
           <li key={s.src}>
             <button
               type="button"
-              onClick={() => setCurrent(i)}
+              onClick={() => {
+                setCurrent(i);
+                if (lead) open();
+              }}
               aria-label={s.alt}
-              aria-pressed={i === current}
+              aria-pressed={lead ? undefined : i === current}
               className={`block w-full overflow-hidden rounded-lg border transition ${
-                i === current ? "border-fg/50" : "border-border opacity-50 hover:opacity-100"
+                lead
+                  ? "border-border opacity-80 hover:border-fg/50 hover:opacity-100"
+                  : i === current
+                    ? "border-fg/50"
+                    : "border-border opacity-50 hover:opacity-100"
               }`}
             >
               <img
