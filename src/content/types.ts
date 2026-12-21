@@ -20,6 +20,8 @@ export interface Project {
   highlights: string[];
   stack: string[];
   repos: Link[];
+  /** Optional link to the running application. */
+  live?: Link;
   shots: Shot[];
   /** Optional looping demo shown above the screenshots (muted, autoplay). */
   demo?: { src: string; poster: string; label: string };

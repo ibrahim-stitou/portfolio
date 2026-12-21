@@ -298,8 +298,34 @@ export const en: Dictionary = {
   },
   projects: {
     title: "Featured projects",
-    intro: "Three complete applications, from architecture to production. The code is public.",
+    intro: "Four complete applications, from architecture to production. The code is public, and Khwarizm runs live in your browser.",
     items: [
+      {
+        id: "khwarizm",
+        title: "Khwarizm",
+        kicker: "Interactive data structures lab · open source",
+        summary:
+          "A web app for learning data structures by playing with them instead of reading about them: every operation becomes an animation you can replay step by step, with the executing code alongside. Bilingual English / French, installable on a phone, 100% in the browser, no account. The name comes from Al-Khwarizmi, whose name gave us the word \"algorithm\".",
+        highlights: [
+          "10 structures and a sorting lab (array, stack, queue, linked list, hash table, BST, heap, AVL, trie, graph with BFS, DFS and Dijkstra): every operation produces a timeline you can play, pause, rewind and speed up.",
+          "Guided learning: 3 levels and 60 missions with XP, the button to tap glows with its value already typed in; predict mode freezes the animation and asks \"what happens next?\" before showing the answer.",
+          "Code in sync in pseudocode, TypeScript, Python and Java, a real cost meter (reads, writes, comparisons, allocations), a memory view, and a duel mode where two structures get the same requests.",
+          "Pure engine in strict TypeScript, separate from rendering (SVG + framer-motion) and covered by Vitest tests; adding a structure takes three files; Big-O cheat sheet generated from the lab code.",
+          "Phone-first, installable (PWA) and usable offline thanks to a service worker that caches every lab; Next.js static export deployed on Vercel, deep links that reproduce an exact state.",
+        ],
+        stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "framer-motion", "Zustand", "Vitest", "PWA", "Service Worker", "Vercel"],
+        repos: [{ label: "khwarizm", href: repos.khwarizm.source }],
+        live: { label: "Try it live", href: repos.khwarizm.live },
+        demo: { src: "/projects/khwarizm/demo.mp4", poster: "/projects/khwarizm/poster.webp", label: "Khwarizm demo: the landing playground, a guided array mission, a BST insert with the code in sync, a hash table prediction, quicksort, a sorting duel and Dijkstra in French and light theme" },
+        shots: [
+          { src: "/projects/khwarizm/guided", alt: "Khwarizm: a guided stack mission, the next button glows with its value" },
+          { src: "/projects/khwarizm/code", alt: "Khwarizm: inserting into a binary search tree, the executing pseudocode line is highlighted" },
+          { src: "/projects/khwarizm/predict", alt: "Khwarizm: predict mode on a hash table, which bucket will 27 go to?" },
+          { src: "/projects/khwarizm/mobile", alt: "Khwarizm on a phone: a stack mission, a BST in French and the sorting lab" },
+          { src: "/projects/khwarizm/duel", alt: "Khwarizm: insertion sort against merge sort on the same values" },
+          { src: "/projects/khwarizm/light", alt: "Khwarizm: Dijkstra's algorithm on a weighted graph, light theme" },
+        ],
+      },
       {
         id: "atlas",
         title: "Atlas",

@@ -42,6 +42,17 @@ export function Projects({ dict }: { dict: Dictionary }) {
                 </ul>
 
                 <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-5">
+                  {project.live && (
+                    <a
+                      href={project.live.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="me-3 inline-flex items-center gap-1.5 rounded-lg bg-fg px-3.5 py-1.5 text-xs font-semibold text-bg transition-opacity hover:opacity-85"
+                    >
+                      {project.live.label}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                   <p className="me-2 flex items-center gap-2 text-[13px] text-subtle">
                     <GitHubIcon className="size-4" />
                     {ui.viewCode}

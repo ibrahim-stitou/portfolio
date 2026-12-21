@@ -6,10 +6,12 @@ import sharp from "sharp";
 
 const LOGIFLOW = "C:/laragon/www/LogiFlow/logiflow-repport/figures";
 const GES = "C:/laragon/www/GES-CARS-2026/documentation/captures-ecran";
+const KHWARIZM = "C:/Users/lenovo/structuraflow/docs/assets";
 const ATLAS = "C:/Users/lenovo/lumen/docs/assets";
 const OUT = path.resolve("public/projects");
 
 const sources = {
+  khwarizm: ["guided", "code", "predict", "mobile", "duel", "light"].map((n) => [n, `${KHWARIZM}/screenshot-${n}.png`]),
   logiflow: [
     ["dashboard", `${LOGIFLOW}/screenshots/03-tableau-de-bord.png`],
     ["voyages", `${LOGIFLOW}/screenshots/07-liste-voyages.png`],

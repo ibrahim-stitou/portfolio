@@ -298,8 +298,34 @@ export const fr: Dictionary = {
   },
   projects: {
     title: "Projets phares",
-    intro: "Trois applications complètes, de l'architecture à la mise en production. Le code est public.",
+    intro: "Quatre applications complètes, de l'architecture à la mise en production. Le code est public, et Khwarizm s'essaie directement en ligne.",
     items: [
+      {
+        id: "khwarizm",
+        title: "Khwarizm",
+        kicker: "Labo interactif de structures de données · open source",
+        summary:
+          "Application web pour apprendre les structures de données en les manipulant au lieu de lire un cours : chaque opération devient une animation que l'on peut rejouer pas à pas, avec le code qui s'exécute en face. Bilingue français / anglais, installable sur téléphone, 100 % dans le navigateur, sans compte. Le nom vient d'Al-Khwârizmî, dont le nom a donné le mot « algorithme ».",
+        highlights: [
+          "10 structures et un labo de tris (tableau, pile, file, liste chaînée, table de hachage, ABR, tas, AVL, trie, graphe avec BFS, DFS et Dijkstra) : chaque opération produit une timeline que l'on lit, met en pause, rembobine et accélère.",
+          "Pédagogie guidée : 3 niveaux et 60 missions avec XP, le bouton à toucher s'illumine avec sa valeur déjà saisie ; mode prédiction qui fige l'animation et demande « que va-t-il se passer ? » avant de montrer la réponse.",
+          "Code synchronisé en pseudocode, TypeScript, Python et Java, compteur de coût réel (lectures, écritures, comparaisons, allocations), vue mémoire, mode duel où deux structures reçoivent les mêmes requêtes.",
+          "Moteur pur en TypeScript strict, séparé du rendu (SVG + framer-motion) et couvert par des tests Vitest ; ajouter une structure se fait en trois fichiers ; aide-mémoire Big-O généré depuis le code du labo.",
+          "Pensé téléphone d'abord, installable (PWA) et utilisable hors ligne grâce à un service worker qui met en cache chaque labo ; export statique Next.js déployé sur Vercel, liens profonds qui reproduisent un état exact.",
+        ],
+        stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "framer-motion", "Zustand", "Vitest", "PWA", "Service Worker", "Vercel"],
+        repos: [{ label: "khwarizm", href: repos.khwarizm.source }],
+        live: { label: "Essayer en ligne", href: repos.khwarizm.live },
+        demo: { src: "/projects/khwarizm/demo.mp4", poster: "/projects/khwarizm/poster.webp", label: "Démo de Khwarizm : page d'accueil, mission guidée sur un tableau, insertion dans un ABR avec le code synchronisé, prédiction sur une table de hachage, tri rapide, duel de tris et Dijkstra en français et en thème clair" },
+        shots: [
+          { src: "/projects/khwarizm/guided", alt: "Khwarizm : mission guidée sur une pile, le prochain bouton s'illumine avec sa valeur" },
+          { src: "/projects/khwarizm/code", alt: "Khwarizm : insertion dans un arbre binaire de recherche, la ligne de pseudocode exécutée est surlignée" },
+          { src: "/projects/khwarizm/predict", alt: "Khwarizm : mode prédiction sur une table de hachage, dans quel compartiment ira 27 ?" },
+          { src: "/projects/khwarizm/mobile", alt: "Khwarizm sur téléphone : mission sur une pile, ABR en français et labo de tris" },
+          { src: "/projects/khwarizm/duel", alt: "Khwarizm : duel entre tri par insertion et tri fusion sur les mêmes valeurs" },
+          { src: "/projects/khwarizm/light", alt: "Khwarizm : algorithme de Dijkstra sur un graphe pondéré, thème clair" },
+        ],
+      },
       {
         id: "atlas",
         title: "Atlas",

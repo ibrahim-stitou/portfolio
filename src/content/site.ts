@@ -23,6 +23,10 @@ export const repos = {
     client: gh("car-rental-client"),
   },
   evolution: gh("evolution-"),
+  khwarizm: {
+    source: gh("khwarizm"),
+    live: "https://khwarizm-one.vercel.app",
+  },
   atlas: {
     source: gh("atlas"),
     releases: gh("atlas-releases"),
