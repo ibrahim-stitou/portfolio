@@ -62,6 +62,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;
+  /* Here too: on body alone it moves to the viewport, and the frame dots widen the page by 2px on phones. */
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
