@@ -17,7 +17,7 @@ export function Projects({ dict }: { dict: Dictionary }) {
               <Gallery
                 shots={project.shots}
                 ui={ui}
-                lead={project.demo && <DemoVideo {...project.demo} />}
+                lead={project.demo && <DemoVideo {...project.demo} playWithSound={ui.playWithSound} />}
               />
 
               <div className="px-3 pb-4 pt-6 sm:px-5 sm:pb-6">

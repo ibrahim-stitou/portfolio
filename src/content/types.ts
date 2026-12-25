@@ -23,8 +23,8 @@ export interface Project {
   /** Optional link to the running application. */
   live?: Link;
   shots: Shot[];
-  /** Optional looping demo shown above the screenshots (muted, autoplay). */
-  demo?: { src: string; poster: string; label: string };
+  /** Optional looping demo shown above the screenshots (muted, autoplay). `sound`: it has a soundtrack worth offering. */
+  demo?: { src: string; poster: string; label: string; sound?: boolean };
 }
 
 export interface SkillGroup {
@@ -77,6 +77,7 @@ export interface Dictionary {
     blueprint: string;
     blueprintHint: string;
     lastPush: string;
+    playWithSound: string;
   };
   hero: {
     greeting: string;

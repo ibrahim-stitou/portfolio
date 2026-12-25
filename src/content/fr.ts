@@ -42,6 +42,7 @@ export const fr: Dictionary = {
     blueprint: "Mode plan",
     blueprintHint: "Astuce : B pour voir le plan du site, T pour ouvrir le terminal.",
     lastPush: "Dernier push",
+    playWithSound: "Lire avec le son",
   },
   hero: {
     greeting: "Bonjour, je suis",
@@ -307,7 +308,7 @@ export const fr: Dictionary = {
         summary:
           "Application web pour apprendre les structures de données en les manipulant au lieu de lire un cours : chaque opération devient une animation que l'on peut rejouer pas à pas, avec le code qui s'exécute en face. Bilingue français / anglais, installable sur téléphone, 100 % dans le navigateur, sans compte. Le nom vient d'Al-Khwârizmî, dont le nom a donné le mot « algorithme ».",
         highlights: [
-          "10 structures et un labo de tris (tableau, pile, file, liste chaînée, table de hachage, ABR, tas, AVL, trie, graphe avec BFS, DFS et Dijkstra) : chaque opération produit une timeline que l'on lit, met en pause, rembobine et accélère.",
+          "11 structures et un labo de tris (tableau, pile, file, liste chaînée, table de hachage, ABR, tas, AVL, trie, graphe avec BFS, DFS et Dijkstra, union-find) : chaque opération produit une timeline que l'on lit, met en pause, rembobine et accélère.",
           "Pédagogie guidée : 3 niveaux et 60 missions avec XP, le bouton à toucher s'illumine avec sa valeur déjà saisie ; mode prédiction qui fige l'animation et demande « que va-t-il se passer ? » avant de montrer la réponse.",
           "Code synchronisé en pseudocode, TypeScript, Python et Java, compteur de coût réel (lectures, écritures, comparaisons, allocations), vue mémoire, mode duel où deux structures reçoivent les mêmes requêtes.",
           "Moteur pur en TypeScript strict, séparé du rendu (SVG + framer-motion) et couvert par des tests Vitest ; ajouter une structure se fait en trois fichiers ; aide-mémoire Big-O généré depuis le code du labo.",
@@ -316,7 +317,7 @@ export const fr: Dictionary = {
         stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "framer-motion", "Zustand", "Vitest", "PWA", "Service Worker", "Vercel"],
         repos: [{ label: "khwarizm", href: repos.khwarizm.source }],
         live: { label: "Essayer en ligne", href: repos.khwarizm.live },
-        demo: { src: "/projects/khwarizm/demo.mp4", poster: "/projects/khwarizm/poster.webp", label: "Démo de Khwarizm : page d'accueil, mission guidée sur un tableau, insertion dans un ABR avec le code synchronisé, prédiction sur une table de hachage, tri rapide, duel de tris et Dijkstra en français et en thème clair" },
+        demo: { src: "/projects/khwarizm/demo.mp4", poster: "/projects/khwarizm/poster.webp", sound: true, label: "Le film de Khwarizm : le nom al-Khwarizmi devient le mot algorithme, puis les labos, le duel de tris, le cours interactif et l'éditeur de code, reliés par des transitions qui sont des opérations sur des structures de données" },
         shots: [
           { src: "/projects/khwarizm/guided", alt: "Khwarizm : mission guidée sur une pile, le prochain bouton s'illumine avec sa valeur" },
           { src: "/projects/khwarizm/code", alt: "Khwarizm : insertion dans un arbre binaire de recherche, la ligne de pseudocode exécutée est surlignée" },

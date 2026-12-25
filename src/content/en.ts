@@ -42,6 +42,7 @@ export const en: Dictionary = {
     blueprint: "Blueprint mode",
     blueprintHint: "Tip: press B for the blueprint view, T to open the terminal.",
     lastPush: "Last push",
+    playWithSound: "Play with sound",
   },
   hero: {
     greeting: "Hi, I'm",
@@ -307,7 +308,7 @@ export const en: Dictionary = {
         summary:
           "A web app for learning data structures by playing with them instead of reading about them: every operation becomes an animation you can replay step by step, with the executing code alongside. Bilingual English / French, installable on a phone, 100% in the browser, no account. The name comes from Al-Khwarizmi, whose name gave us the word \"algorithm\".",
         highlights: [
-          "10 structures and a sorting lab (array, stack, queue, linked list, hash table, BST, heap, AVL, trie, graph with BFS, DFS and Dijkstra): every operation produces a timeline you can play, pause, rewind and speed up.",
+          "11 structures and a sorting lab (array, stack, queue, linked list, hash table, BST, heap, AVL, trie, graph with BFS, DFS and Dijkstra, union-find): every operation produces a timeline you can play, pause, rewind and speed up.",
           "Guided learning: 3 levels and 60 missions with XP, the button to tap glows with its value already typed in; predict mode freezes the animation and asks \"what happens next?\" before showing the answer.",
           "Code in sync in pseudocode, TypeScript, Python and Java, a real cost meter (reads, writes, comparisons, allocations), a memory view, and a duel mode where two structures get the same requests.",
           "Pure engine in strict TypeScript, separate from rendering (SVG + framer-motion) and covered by Vitest tests; adding a structure takes three files; Big-O cheat sheet generated from the lab code.",
@@ -316,7 +317,7 @@ export const en: Dictionary = {
         stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "framer-motion", "Zustand", "Vitest", "PWA", "Service Worker", "Vercel"],
         repos: [{ label: "khwarizm", href: repos.khwarizm.source }],
         live: { label: "Try it live", href: repos.khwarizm.live },
-        demo: { src: "/projects/khwarizm/demo.mp4", poster: "/projects/khwarizm/poster.webp", label: "Khwarizm demo: the landing playground, a guided array mission, a BST insert with the code in sync, a hash table prediction, quicksort, a sorting duel and Dijkstra in French and light theme" },
+        demo: { src: "/projects/khwarizm/demo.mp4", poster: "/projects/khwarizm/poster.webp", sound: true, label: "The Khwarizm film: the name al-Khwarizmi becomes the word algorithm, then the labs, the sorting duel, the interactive course and the code playground, linked by transitions that are data structure operations" },
         shots: [
           { src: "/projects/khwarizm/guided", alt: "Khwarizm: a guided stack mission, the next button glows with its value" },
           { src: "/projects/khwarizm/code", alt: "Khwarizm: inserting into a binary search tree, the executing pseudocode line is highlighted" },
