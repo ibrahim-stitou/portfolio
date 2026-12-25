@@ -24,9 +24,19 @@ npm run images   # régénère les WebP des captures et public/og.png (sources d
 | `src/app/(fr)`, `src/app/(en)/en` | Deux layouts racine, pour un `<html lang>` correct sur chaque langue |
 | `src/components/` | Sections, galerie de captures avec visionneuse (`<dialog>` natif), en-tête, thème |
 | `public/cv/` | CV PDF (FR et EN) |
+| `public/film/` | Film de présentation (FR et EN) : 1080p à 60 i/s pour ordinateur, 720p pour téléphone, vignettes et affiches |
 | `public/projects/` | Captures optimisées (WebP, 720 px et 1600 px) |
 
 Le thème sombre est appliqué par défaut. Le choix de l'utilisateur est enregistré dans `localStorage`, et un script en ligne l'applique avant l'affichage pour éviter le flash de thème.
+
+## Le film de présentation
+
+La photo du hero est la porte du film : au clic, elle éclate en 40 000 points (WebGL, `src/lib/points.ts`) qui deviennent la première image. À la fin, la dernière image se défait et reforme la photo.
+
+- `src/content/film.ts` : chapitres, minutages, section de la page liée à chaque chapitre.
+- `src/components/Cinema.tsx` : lecteur (frise par chapitre, bascule FR/EN au même instant, lien vers la section) et repères « 0:34 dans le film ».
+- `src/components/FilmPortrait.tsx` : portrait en points sous le curseur.
+- Accès : clic sur la photo, touche `F`, commande `film` du terminal, palette, ou lien direct [`/#film`](https://ibrahim-stitou.vercel.app/#film) (`/#film=34` démarre à 34 s).
 
 ## Déploiement (Vercel)
 
