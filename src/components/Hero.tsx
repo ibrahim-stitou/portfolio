@@ -1,6 +1,7 @@
 import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
+import { FilmPortrait } from "./FilmPortrait";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { GitPulse } from "./GitPulse";
 import { LocalTime } from "./LocalTime";
@@ -10,7 +11,7 @@ const socialClass =
   "grid size-10 place-items-center rounded-xl border border-border bg-surface-2 text-muted transition-colors hover:border-fg/30 hover:text-fg";
 
 export function Hero({ dict }: { dict: Dictionary }) {
-  const { hero, about } = dict;
+  const { hero } = dict;
   return (
     <section id="top" className="spot spot-plain relative px-6 pb-16 pt-32 sm:px-12 sm:pb-20 sm:pt-40">
       <div aria-hidden="true" className="hero-dots" />
@@ -43,16 +44,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         </div>
 
         <div className="hero-in order-first sm:order-none" style={{ animationDelay: "90ms" }}>
-          <img
-            src="/portrait.webp"
-            srcSet="/portrait-sm.webp 280w, /portrait.webp 560w"
-            sizes="(min-width: 640px) 176px, 112px"
-            alt={about.photoAlt}
-            width={560}
-            height={560}
-            fetchPriority="high"
-            className="size-28 rounded-[22px] border border-border object-cover shadow-2xl shadow-black/30 sm:size-44"
-          />
+          <FilmPortrait dict={{ locale: dict.locale, film: dict.film, about: dict.about }} />
         </div>
       </div>
 
