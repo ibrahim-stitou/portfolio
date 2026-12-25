@@ -4,6 +4,7 @@ import { ArrowRight, Dumbbell, Flame, type LucideIcon, Play, ShoppingBag } from 
 import { useRef, useState } from "react";
 import { repos } from "@/content/site";
 import type { Dictionary } from "@/content/types";
+import { FilmCue } from "./Cinema";
 import { GitHubIcon } from "./icons";
 import { Reveal } from "./Reveal";
 import { Badge, card, Eyebrow, Section } from "./Section";
@@ -53,7 +54,7 @@ export function Evolution({ dict }: { dict: Dictionary }) {
   };
 
   return (
-    <Section id="evolution" kicker={e.kicker} title={e.title} intro={e.summary}>
+    <Section id="evolution" kicker={e.kicker} title={e.title} intro={e.summary} aside={<FilmCue id="evolution" film={dict.film} />}>
       {/* Chaptered player */}
       <Reveal>
         <div ref={playerRef} className={`${card} overflow-hidden p-3`}>

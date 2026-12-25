@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import { type ChapterId, FILM } from "@/content/film";
 import type { Dictionary } from "@/content/types";
+import { FilmCue } from "./Cinema";
 import { DemoVideo } from "./DemoVideo";
 import { Gallery } from "./Gallery";
 import { GitHubIcon } from "./icons";
@@ -21,7 +23,10 @@ export function Projects({ dict }: { dict: Dictionary }) {
               />
 
               <div className="px-3 pb-4 pt-6 sm:px-5 sm:pb-6">
-                <Eyebrow>{project.kicker}</Eyebrow>
+                <div className="flex items-center justify-between gap-4">
+                  <Eyebrow>{project.kicker}</Eyebrow>
+                  {FILM.chapters.some((c) => c.id === project.id) && <FilmCue id={project.id as ChapterId} film={dict.film} />}
+                </div>
                 <h3 id={`${project.id}-title`} className="font-display mt-2 text-4xl">
                   {project.title}
                 </h3>

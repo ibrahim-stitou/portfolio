@@ -9,6 +9,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { Dictionary, SkillGroup } from "@/content/types";
+import { FilmCue } from "./Cinema";
 import { Journey } from "./Journey";
 import { Reveal } from "./Reveal";
 import { Badge, card, Eyebrow, Section } from "./Section";
@@ -52,7 +53,7 @@ export function About({ dict }: { dict: Dictionary }) {
 export function Skills({ dict }: { dict: Dictionary }) {
   const { skills } = dict;
   return (
-    <Section id="skills" title={skills.title} intro={skills.intro}>
+    <Section id="skills" title={skills.title} intro={skills.intro} aside={<FilmCue id="tools" film={dict.film} />}>
       <div className="space-y-7">
         {skills.groups.map((group, i) => {
           const { icon: Icon, color } = skillIcons[group.id];
@@ -80,7 +81,7 @@ export function Skills({ dict }: { dict: Dictionary }) {
 export function Experience({ dict }: { dict: Dictionary }) {
   const { experience } = dict;
   return (
-    <Section id="experience" title={experience.title}>
+    <Section id="experience" title={experience.title} aside={<FilmCue id="work" film={dict.film} />}>
       <ol className="space-y-5">
         {experience.items.map((job) => (
           <li key={job.company + job.period}>
@@ -132,7 +133,7 @@ export function Experience({ dict }: { dict: Dictionary }) {
 export function Education({ dict }: { dict: Dictionary }) {
   const { education } = dict;
   return (
-    <Section id="education" title={education.title}>
+    <Section id="education" title={education.title} aside={<FilmCue id="studies" film={dict.film} />}>
       <Reveal>
         <Journey dict={dict} />
       </Reveal>

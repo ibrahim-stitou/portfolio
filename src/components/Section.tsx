@@ -7,11 +7,13 @@ interface SectionProps {
   /** Small label above the title. */
   kicker?: string;
   intro?: string;
+  /** Shown opposite the title (a link to the matching scene of the film). */
+  aside?: ReactNode;
   children: ReactNode;
 }
 
 /** Shared section shell: dashed rule on top, serif heading, optional intro. */
-export function Section({ id, title, kicker, intro, children }: SectionProps) {
+export function Section({ id, title, kicker, intro, aside, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="rule px-6 py-16 sm:px-12 sm:py-20">
       <Reveal>
@@ -21,9 +23,12 @@ export function Section({ id, title, kicker, intro, children }: SectionProps) {
             {kicker}
           </p>
         )}
-        <h2 id={`${id}-title`} data-code={`DWG · ${id.toUpperCase()}`} className="font-display text-4xl sm:text-[2.6rem]">
-          {title}
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <h2 id={`${id}-title`} data-code={`DWG · ${id.toUpperCase()}`} className="font-display text-4xl sm:text-[2.6rem]">
+            {title}
+          </h2>
+          {aside}
+        </div>
         {intro && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{intro}</p>}
       </Reveal>
       <div className="mt-9">{children}</div>
