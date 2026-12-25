@@ -2,6 +2,7 @@
 
 import { Terminal as TerminalIcon } from "lucide-react";
 import { type KeyboardEvent as ReactKeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { openFilm } from "@/content/film";
 import { site } from "@/content/site";
 import type { Dictionary, Locale } from "@/content/types";
 import { OPEN_TERMINAL, toggleBlueprint, toggleTheme } from "@/lib/theme";
@@ -43,6 +44,7 @@ const STR = {
       "docker ps": "les projets, en conteneurs",
       "git log": "le parcours, en commits",
       neofetch: "la fiche système",
+      film: "le film de présentation (1 min 31)",
       deploy: "déployer Ibrahim dans votre équipe",
       contact: "me joindre",
       email: "copier mon adresse e-mail",
@@ -86,6 +88,7 @@ const STR = {
       "docker ps": "the projects, as containers",
       "git log": "the journey, as commits",
       neofetch: "the system card",
+      film: "the presentation film (1 min 31 s)",
       deploy: "deploy Ibrahim to your team",
       contact: "reach me",
       email: "copy my e-mail address",
@@ -114,10 +117,10 @@ const DIRS: Record<string, string> = {
 };
 const PROJECT_TARGETS: Record<string, string> = { logiflow: "logiflow-title", "ges-cars": "ges-title", evolution: "evolution" };
 const COMMANDS = [
-  "help", "whoami", "about", "ls", "cd", "open", "cat", "skills", "projects", "docker", "git", "neofetch",
+  "help", "whoami", "about", "ls", "cd", "open", "cat", "skills", "projects", "docker", "git", "neofetch", "film",
   "deploy", "contact", "email", "cv", "theme", "blueprint", "lang", "date", "echo", "clear", "exit", "sudo", "history",
 ];
-const SUGGESTIONS = ["help", "neofetch", "deploy", "docker ps", "git log"];
+const SUGGESTIONS = ["help", "film", "neofetch", "deploy", "docker ps", "git log"];
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 
 /** Repository creation dates, the closest thing to a container start time. */
@@ -329,18 +332,19 @@ export function Terminal({ dict }: { dict: Dictionary }) {
         if (arg === "about.md" || arg === "") {
           print(...dict.about.paragraphs.map((p) => <p className="mb-2 max-w-[64ch]">{p}</p>));
         } else if (arg === "contact.md") return exec("contact");
+        else if (arg === "film.mp4") return exec("film");
         else if (arg === "cv.pdf") print(<p className={c.warn}>{t.cat}</p>);
         else print(<p className={c.err}>cat: {arg}: No such file or directory</p>);
         return;
       }
       case "ls": {
         if (arg.replace(/\/$/, "") === "projects") return exec("projects");
-        const entries = ["about.md", ...Object.keys(DIRS).filter((d) => d !== "about" && d !== "contact"), "contact.md", "cv.pdf"];
+        const entries = ["about.md", ...Object.keys(DIRS).filter((d) => d !== "about" && d !== "contact"), "contact.md", "cv.pdf", "film.mp4"];
         print(
           <p className="flex flex-wrap gap-x-4">
             {entries.map((e) => {
               const isDir = !e.includes(".");
-              const run = isDir ? `cd ${e}` : e === "cv.pdf" ? "cv" : `cat ${e}`;
+              const run = isDir ? `cd ${e}` : e === "cv.pdf" ? "cv" : e === "film.mp4" ? "film" : `cat ${e}`;
               return (
                 <span key={e} className={isDir ? `${c.acc} font-semibold` : c.fg}>
                   <Run cmd={run}>{isDir ? `${e}/` : e}</Run>
@@ -498,6 +502,13 @@ export function Terminal({ dict }: { dict: Dictionary }) {
         );
         return;
       }
+      case "film":
+      case "play":
+      case "mpv":
+      case "vlc":
+        close();
+        openFilm();
+        return;
       case "deploy":
       case "./deploy.sh":
         return deploy();

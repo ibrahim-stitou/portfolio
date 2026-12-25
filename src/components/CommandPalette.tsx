@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Copy, CornerDownLeft, Download, DraftingCompass, Hash, Languages, Search, SunMoon, Terminal as TerminalIcon } from "lucide-react";
+import { ArrowUpRight, Copy, CornerDownLeft, Download, DraftingCompass, Hash, Film, Languages, Search, SunMoon, Terminal as TerminalIcon } from "lucide-react";
 import { type ComponentType, type SVGProps, useEffect, useMemo, useRef, useState } from "react";
+import { openFilm } from "@/content/film";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
 import { OPEN_PALETTE, OPEN_TERMINAL, toggleBlueprint, toggleTheme } from "@/lib/theme";
@@ -42,9 +43,9 @@ function download(href: string) {
 export function CommandPalette({
   dict,
 }: {
-  dict: Pick<Dictionary, "locale" | "nav" | "ui" | "hero" | "pipeline" | "architecture" | "evolution">;
+  dict: Pick<Dictionary, "locale" | "nav" | "ui" | "hero" | "film" | "pipeline" | "architecture" | "evolution">;
 }) {
-  const { ui, nav, hero } = dict;
+  const { ui, nav, hero, film } = dict;
   const pipelineTitle = dict.pipeline.title;
   const architectureTitle = dict.architecture.title;
   const evolutionTitle = `${dict.evolution.title} · ${dict.evolution.kicker.split(" · ")[0]}`;
@@ -67,6 +68,7 @@ export function CommandPalette({
         icon: Hash,
         run: () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
       })),
+      { id: "film", group: ui.paletteActions, label: `${film.watch} · 1:31 (F)`, icon: Film, run: () => openFilm() },
       { id: "cv", group: ui.paletteActions, label: hero.cv, icon: Download, run: () => download(hero.cvHref) },
       { id: "cv-alt", group: ui.paletteActions, label: `${hero.cvAlt} (PDF)`, icon: Download, run: () => download(hero.cvAltHref) },
       {
@@ -95,7 +97,7 @@ export function CommandPalette({
       { id: "github", group: ui.paletteLinks, label: "GitHub", icon: GitHubIcon, run: () => window.open(site.github, "_blank", "noopener") },
       { id: "linkedin", group: ui.paletteLinks, label: "LinkedIn", icon: LinkedInIcon, run: () => window.open(site.linkedin, "_blank", "noopener") },
     ];
-  }, [dict.locale, ui, hero, sectionLabel]);
+  }, [dict.locale, ui, hero, film, sectionLabel]);
 
   const results = useMemo(() => {
     const q = fold(query.trim());
