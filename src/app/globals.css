@@ -691,3 +691,319 @@ dialog::backdrop {
     animation: none;
   }
 }
+
+/* ---------- The film: portrait (FilmPortrait.tsx) and cinema (Cinema.tsx) ---------- */
+.film-orbit {
+  position: absolute;
+  inset: -9px;
+  width: calc(100% + 18px);
+  height: calc(100% + 18px);
+  overflow: visible;
+  pointer-events: none;
+}
+.film-orbit rect {
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 6;
+  opacity: 0.55;
+  animation: film-orbit 40s linear infinite;
+  transition: opacity 0.3s;
+}
+.film-portrait:hover .film-orbit rect {
+  opacity: 1;
+}
+@keyframes film-orbit {
+  to {
+    stroke-dashoffset: -360;
+  }
+}
+/* The photo has left its frame: it is on screen, as points. */
+html[data-film="portrait"] [data-film-portrait] img {
+  visibility: hidden;
+}
+
+.cinema {
+  --pad: 1rem;
+  --wide: min(calc(100vw - 2 * var(--pad)), calc((100dvh - 13.5rem) * 16 / 9), 1600px);
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  color: #fff;
+  color-scheme: dark;
+}
+.cinema[open] {
+  display: grid;
+  place-items: center;
+}
+.cinema::backdrop {
+  background: none;
+  backdrop-filter: none;
+}
+.cinema:focus-visible {
+  outline: none;
+}
+.cinema-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 60% at 50% 45%, color-mix(in srgb, var(--scene) 15%, transparent), transparent 75%),
+    #050507;
+  transition: opacity 0.9s;
+}
+.cinema[data-phase="closing"] .cinema-bg {
+  opacity: 0;
+  transition: opacity 0.9s 0.25s;
+}
+.cinema-stage {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  width: var(--wide);
+}
+.cinema-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.cinema-screen video,
+.cinema-screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cinema-screen video {
+  border-radius: 14px;
+  background: #050507;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 30px 120px -30px color-mix(in srgb, var(--scene) 55%, transparent);
+  transition:
+    opacity 0.8s,
+    box-shadow 1.2s;
+}
+.cinema-screen video:fullscreen {
+  border-radius: 0;
+}
+.cinema-screen canvas {
+  border-radius: 14px;
+  pointer-events: none;
+}
+.cinema-ui {
+  transition: opacity 0.35s;
+}
+@starting-style {
+  .cinema[open] .cinema-bg,
+  .cinema[open] .cinema-ui {
+    opacity: 0;
+  }
+}
+.cinema:not([data-phase="open"]) .cinema-screen video {
+  opacity: 0;
+}
+.cinema[data-phase="opening"] .cinema-ui {
+  transition: opacity 0.5s 0.55s;
+}
+.cinema[data-phase="closing"] .cinema-ui,
+.cinema[data-phase="closing"] .cinema-screen {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.cinema-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.8);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.cinema-btn:hover {
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
+}
+.cinema-timeline {
+  position: relative;
+  height: 1.5rem;
+  cursor: pointer;
+  touch-action: none;
+}
+.cinema-segment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.cinema-segment::before,
+.cinema-segment::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 3px;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.16);
+  transition: height 0.2s, margin-top 0.2s;
+}
+.cinema-segment::after {
+  background: var(--color);
+  transform-origin: left;
+  transform: scaleX(clamp(0, (var(--t, 0) - var(--from)) / var(--for), 1));
+}
+.cinema-timeline:hover .cinema-segment::before,
+.cinema-timeline:hover .cinema-segment::after {
+  height: 8px;
+  margin-top: -4px;
+}
+.cinema-preview {
+  position: absolute;
+  bottom: 1.75rem;
+  translate: -50% 0;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  font-size: 12px;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.85);
+  text-shadow: 0 1px 6px #000;
+  pointer-events: none;
+}
+.cinema-preview > span {
+  width: 200px;
+  height: 112px;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background-color: #050507;
+  background-size: 800% 600%;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.7);
+}
+.cinema-chapters {
+  position: relative;
+  height: 1.25rem;
+}
+.cinema-chapters li {
+  position: absolute;
+}
+.cinema-chapters button {
+  max-width: 100%;
+  padding-inline-end: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+  font-size: 12px;
+  line-height: 1.25rem;
+  color: rgb(255 255 255 / 0.5);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.cinema-chapters button span {
+  display: none;
+}
+.cinema-chapters button:hover {
+  color: #fff;
+}
+.cinema-chapters button[aria-current] {
+  color: var(--color);
+}
+.cinema-start {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  transition: scale 0.3s;
+}
+.cinema-start:hover {
+  scale: 1.08;
+}
+/* Phones, upright: the picture spans the screen and the chapters become a list under it. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .cinema {
+    --wide: calc(100vw - 2 * var(--pad));
+  }
+  .cinema-screen {
+    margin-inline: calc(-1 * var(--pad));
+  }
+  .cinema-screen video,
+  .cinema-screen canvas {
+    border-radius: 0;
+  }
+  .cinema-chapters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+    height: auto;
+    margin-top: 0.35rem;
+  }
+  .cinema-chapters li {
+    position: static;
+    width: auto !important;
+  }
+  .cinema-chapters button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    font-size: 13px;
+    line-height: 2.4rem;
+  }
+  .cinema-chapters button span {
+    display: inline;
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .cinema-chapters button[aria-current] {
+    border-color: var(--color);
+  }
+}
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 600px) {
+  .cinema-chapters {
+    display: none;
+  }
+}
+/* Phones, on their side: the picture takes all the height it can. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .cinema {
+    --wide: min(calc(100vw - 2 * var(--pad)), calc((100dvh - 8.2rem) * 16 / 9));
+  }
+  .cinema-stage {
+    gap: 0.35rem;
+  }
+  .cinema-chapters {
+    display: none;
+  }
+  .cinema-ui .mt-3 {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-orbit rect {
+    animation: none;
+  }
+}

@@ -1,3 +1,5 @@
+import type { ChapterId } from "./film";
+
 export type Locale = "fr" | "en";
 
 export interface Link {
@@ -90,6 +92,30 @@ export interface Dictionary {
     cvAlt: string;
     cvAltHref: string;
     contact: string;
+  };
+  film: {
+    title: string;
+    description: string;
+    /** Label on the portrait, before and after a first viewing. */
+    watch: string;
+    again: string;
+    open: string;
+    /** Follows a timecode: "0:34 in the film". */
+    inFilm: string;
+    onPage: string;
+    play: string;
+    pause: string;
+    mute: string;
+    unmute: string;
+    fullscreen: string;
+    close: string;
+    seek: string;
+    chapters: string;
+    language: string;
+    failed: string;
+    names: Record<ChapterId, string>;
+    /** Where the page calls the same thing by another name. */
+    pageNames: Partial<Record<ChapterId, string>>;
   };
   about: { title: string; photoAlt: string; paragraphs: string[]; facts: { value: string; label: string }[] };
   skills: { title: string; intro: string; groups: SkillGroup[] };

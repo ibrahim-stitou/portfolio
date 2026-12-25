@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { FILM, filmSrc } from "@/content/film";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
 import { CommandPalette } from "./CommandPalette";
 import { Architecture } from "./Architecture";
+import { Cinema } from "./Cinema";
 import { Contact } from "./Contact";
 import { Effects } from "./Effects";
 import { Evolution } from "./Evolution";
@@ -94,6 +96,16 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
     alumniOf: dict.education.degrees.map((d) => ({ "@type": "EducationalOrganization", name: d.school })),
     sameAs: [site.github, site.linkedin],
     knowsAbout: ["Java", "Spring Boot", "Angular", "Python", "AWS", "Terraform", "Kubernetes", "LLM", "RAG"],
+    subjectOf: {
+      "@type": "VideoObject",
+      name: `${site.name} · ${dict.film.title}`,
+      description: dict.film.description,
+      thumbnailUrl: `${site.url}/film/poster-${dict.locale}.jpg`,
+      contentUrl: site.url + filmSrc(dict.locale),
+      uploadDate: FILM.uploaded,
+      duration: "PT1M31S",
+      inLanguage: dict.locale,
+    },
   };
 
   return (
@@ -127,12 +139,14 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
           nav: dict.nav,
           ui: dict.ui,
           hero: dict.hero,
+          film: dict.film,
           pipeline: dict.pipeline,
           architecture: dict.architecture,
           evolution: dict.evolution,
         }}
       />
       <Terminal dict={dict} />
+      <Cinema dict={{ locale: dict.locale, film: dict.film }} />
       <TitleBlock dict={dict} />
       <Effects />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
