@@ -462,6 +462,7 @@ export const en: Dictionary = {
           { label: "api", href: repos.ges.api },
           { label: "back-office", href: repos.ges.client },
         ],
+        demo: { src: "/projects/ges/demo.mp4", poster: "/projects/ges/poster.webp", sound: true, label: "The GES-CARS film, with French captions: a customer books a car on the website, the agency handles the request in the back-office and creates the booking, then a price changed in the app updates on the website; it ends with the site in French, Arabic and English, in dark mode and on a phone" },
         shots: [
           { src: "/projects/ges/dashboard", alt: "GES-CARS: fleet dashboard" },
           { src: "/projects/ges/calendrier", alt: "GES-CARS: booking calendar" },

@@ -462,6 +462,7 @@ export const fr: Dictionary = {
           { label: "api", href: repos.ges.api },
           { label: "back-office", href: repos.ges.client },
         ],
+        demo: { src: "/projects/ges/demo.mp4", poster: "/projects/ges/poster.webp", sound: true, label: "Film GES-CARS : un client réserve une voiture sur le site, l'agence traite sa demande dans le back-office et crée la réservation, puis un prix changé dans l'application se met à jour sur le site ; à la fin, le site en français, arabe et anglais, en thème sombre et sur téléphone" },
         shots: [
           { src: "/projects/ges/dashboard", alt: "GES-CARS : tableau de bord de la flotte" },
           { src: "/projects/ges/calendrier", alt: "GES-CARS : calendrier des réservations" },
